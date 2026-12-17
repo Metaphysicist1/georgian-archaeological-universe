@@ -21,7 +21,17 @@ def opening(page, mobile):
     assert page.locator("html").get_attribute("lang") == "en"
     assert page.locator("main").evaluate("node => node.inert")
     assert page.locator(".mark img").evaluate("img => img.complete && img.naturalWidth > 0")
-    assert page.locator(".caption h2").inner_text() == "Beneath Georgia"
+    assert page.locator(".caption h2").inner_text() == "The gold of Vani"
+    film = page.locator("#journey video")
+    page.wait_for_function("""() => {
+        const v = document.querySelector('#journey video');
+        return v?.currentTime > 0 && Number(getComputedStyle(v).opacity) > 0;
+    }""")
+    assert film.evaluate("v => v.muted && v.loop && v.playsInline && !v.controls")
+    page.click(".motion")
+    assert film.evaluate("v => v.paused")
+    page.click(".motion")
+    page.wait_for_function("!document.querySelector('#journey video').paused")
     if mobile:
         session = page.context.new_cdp_session(page)
         for step in range(9):
@@ -52,11 +62,9 @@ def opening(page, mobile):
             return box.bottom < bottom.top && scene.scrollWidth <= scene.clientWidth;
         }""")
 
-    chapter("Vani")
-    assert "GNM 1-2005/1" in page.inner_text(".caption")
-    assert page.locator('.caption a[href="explorer.html"]').count() == 1
-    page.keyboard.press("ArrowDown")
     chapter("Hidden deer")
+    assert "GNM 1-2005/1" in page.inner_text(".caption")
+    assert page.locator('#journey a[href="explorer.html"]').count() == 0
     assert page.locator('.caption a[href$="/objects/headdress/"]').count() == 1
     page.wait_for_function("() => document.querySelector('.loupe')?.offsetWidth > 0")
     lens = page.locator(".loupe")
@@ -81,10 +89,15 @@ def opening(page, mobile):
     page.click(".translate")
     chapter("დამალული ირმები")
     page.click(".translate")
-    page.keyboard.press("ArrowUp")
+    page.keyboard.press("ArrowDown")
     chapter("Vani")
+    assert "Grave 24" in page.inner_text(".caption")
+    assert page.locator('.caption a[href*="unesco.org"]').count() == 1
+    assert film.evaluate("v => !v.paused")
+    page.click(".return")
+    chapter("Hidden deer")
     page.keyboard.press("Home")
-    chapter("Beneath Georgia")
+    chapter("The gold of Vani")
     page.keyboard.press("End")
     chapter("Through time")
     page.click(".next")
@@ -101,8 +114,8 @@ def opening(page, mobile):
     page.wait_for_selector(".pin.active")
     assert page.locator("#journey").count() == 0
     page.click("#replay")
-    chapter("Beneath Georgia")
-    page.locator(".route button").nth(2).click()
+    chapter("The gold of Vani")
+    page.locator(".next").click()
     chapter("Hidden deer")
     lens.focus()
     page.keyboard.press("End")
@@ -141,7 +154,20 @@ def exercise(browser, origin, width, height):
 
     audit()
     opening(p, width < 700)
+    # A missing movie must leave the still, lens, site and controls usable.
+    p.route("**/cinema/flight.mp4", lambda route: route.abort())
     p.goto(origin + "/index.html")
+    p.wait_for_function("document.querySelector('#journey video')?.error")
+    assert p.locator(".terrain").evaluate(
+        "e => getComputedStyle(e).backgroundImage.includes('flight.webp')"
+    )
+    p.click(".locate")
+    p.wait_for_selector('#journey[data-scene="2"]')
+    p.keyboard.press("ArrowUp")
+    p.wait_for_selector(".loupe")
+    p.unroute("**/cinema/flight.mp4")
+    p.reload()
+    p.wait_for_function("document.querySelector('#journey video')?.currentTime > 0")
     p.locator("#journey .skip").click()
     p.wait_for_selector(".pin.active")
     assert p.inner_text("h2") == "Vardzia"
@@ -239,9 +265,14 @@ if __name__ == "__main__":
             page.set_default_timeout(3700)
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
-            page.goto(offline.resolve().as_uri())
             page.emulate_media(reduced_motion="reduce")
-            page.locator(".route button").nth(2).click()
+            page.goto(offline.resolve().as_uri())
+            page.wait_for_function("document.querySelector('#journey video')?.paused")
+            assert page.locator("#journey video").evaluate("v => v.currentTime === 0")
+            page.click(".motion")
+            page.wait_for_function("document.querySelector('#journey video').currentTime > 0")
+            page.click(".motion")
+            page.locator(".next").click()
             page.wait_for_selector('.caption h2:text("Hidden deer")')
             page.wait_for_selector('.loupe')
             assert page.locator('a[href="explorer.html"]').count() == 0
