@@ -6,7 +6,13 @@ An interactive English and Georgian atlas of archaeological records and site his
 python3 -m http.server 4392 --bind 127.0.0.1 --directory public
 ```
 
-Open [the map](http://127.0.0.1:4392/). To use it without a server, run `python3 tools/offline.py` and open `Atlas.html`. The app uses local data, terrain, images and fonts. Following a source or credit link needs an internet connection. The separate Artefacts explorer link is available only in the served version.
+Open [the Atlas](http://127.0.0.1:4392/). To use it without a server, run `python3 tools/offline.py` and open `Atlas.html`. The app uses local data, terrain, images and fonts. Following a source or credit link needs an internet connection. The separate Artefacts explorer link is available only in the served version.
+
+## Opening journey
+
+Scroll or swipe from the terrain to the Dmanisi excavation, [Skull 5](https://pubmed.ncbi.nlm.nih.gov/24136960/) and the epoch clusters. Reverse the gesture to retrace the journey. Arrow keys, Home, End and the chapter names also work. Choose **Explore in 3D** to rotate the universe with Dmanisi selected. The brief ring of points around the photograph is a transition with no spatial meaning. The excavation and cropped fossil photographs show separate views of the site and specimen.
+
+Use **Skip to atlas** or Escape to go straight to the explorer. Select the sun to replay. Links to a specific site, view or filter bypass the opening. The opening follows your reduced-motion setting. The specimen photograph is [Kober’s CC0 image](https://commons.wikimedia.org/wiki/File:Dmanisi_hominin_skull_D4500_and_mandible_D2600._National_Museum_of_Georgia.jpg).
 
 ## Exploring
 

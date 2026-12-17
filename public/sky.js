@@ -24,6 +24,7 @@ function createSky(host, canvas, labels, tip, choose, T, title, colors) {
     frame,
     points = [],
     drag,
+    cameraRadius,
     cx,
     cy;
   const phases = Object.keys(colors);
@@ -53,14 +54,19 @@ function createSky(host, canvas, labels, tip, choose, T, title, colors) {
     h = Math.imul(h ^ (h >>> 15), 0x846ca68b);
     return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
   }
-  function star(r, epoch) {
+  function star(
+    r,
+    epoch,
+    clustered = period === "all",
+    rotation = yaw,
+    tilt = pitch,
+  ) {
     const n = phases.indexOf(epoch),
       theta = (n * Math.PI) / 4 - 1.6;
     const seed = hash("site-" + r.id + "-index"),
       phi = hash(r.id + "angle") * 6.28,
       angle = hash(r.region + "region") * 6.28;
-    const radius = 0.035 + (period === "all" ? 0.27 : 0.64) * Math.sqrt(seed);
-    const clustered = period === "all";
+    const radius = 0.035 + (clustered ? 0.27 : 0.64) * Math.sqrt(seed);
     const x =
       Number(clustered) * 0.66 * Math.cos(theta) +
       Math.cos(angle) * 0.095 +
@@ -71,10 +77,10 @@ function createSky(host, canvas, labels, tip, choose, T, title, colors) {
       Math.sin(phi) * radius;
     const z =
       (hash(r.type + "kind") - 0.5) * 0.49 + (hash(r.id + "star") - 0.5) * 0.24;
-    const u = x * Math.cos(yaw) - z * Math.sin(yaw),
-      v = x * Math.sin(yaw) + z * Math.cos(yaw);
-    const depth = v * Math.cos(pitch) + y * Math.sin(pitch);
-    return [u, y * Math.cos(pitch) - v * Math.sin(pitch), 2.7 / (2.7 - depth)];
+    const u = x * Math.cos(rotation) - z * Math.sin(rotation),
+      v = x * Math.sin(rotation) + z * Math.cos(rotation);
+    const depth = v * Math.cos(tilt) + y * Math.sin(tilt);
+    return [u, y * Math.cos(tilt) - v * Math.sin(tilt), 2.7 / (2.7 - depth)];
   }
   function draw() {
     frame = null;
@@ -103,6 +109,7 @@ function createSky(host, canvas, labels, tip, choose, T, title, colors) {
       ) * zoom;
     const radius =
       Math.min(right * 0.445, Math.max(100, bottom - top) * 0.49) * zoom;
+    cameraRadius = radius;
     const xy = ([x, y]) => [
       cx + dx + (x - center[0]) * scale,
       cy + dy + (y - center[1]) * scale,
@@ -362,5 +369,19 @@ function createSky(host, canvas, labels, tip, choose, T, title, colors) {
   observer.observe(host);
   observer.observe(document.querySelector("aside"));
   document.fonts.ready.then(schedule);
-  return { display, reset, magnify, redraw: schedule };
+  return {
+    display,
+    reset,
+    magnify,
+    redraw: schedule,
+    relief,
+    merc,
+    center,
+    camera: () => ({
+      x: cx,
+      y: cy + host.getBoundingClientRect().top,
+      radius: cameraRadius,
+    }),
+    orbitPosition: (r) => star(r, r.epochs[0], true, 0, 0),
+  };
 }

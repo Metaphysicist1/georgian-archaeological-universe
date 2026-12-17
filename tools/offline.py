@@ -20,6 +20,8 @@ def bundle():
     # The companion explorer is served separately and cannot travel with this file.
     doc = re.sub(r'<a\s+[^>]*id="deck-explorer"[^>]*>.*?</a>', "", doc, flags=re.DOTALL)
     css = (public / "style.css").read_text()
+    doc = doc.replace('<link rel="stylesheet" href="journey.css" />', "")
+    css += "\n" + (public / "journey.css").read_text()
     for font in ["serif", "sans"]:
         name = font + ".woff2"
         css = css.replace("assets/" + name, asset(name, "font/woff2"))
@@ -45,7 +47,7 @@ def bundle():
         "</head>",
         '<script type="application/json" id="offline">' + payload + "</script></head>",
     )
-    for name in ["sky", "app"]:
+    for name in ["sky", "journey", "app"]:
         source = (public / f"{name}.js").read_text()
         if "</script" in source.lower():
             raise ValueError("Unsafe inline script")
@@ -53,6 +55,7 @@ def bundle():
             f'<script src="{name}.js"></script>', "<script>" + source + "</script>"
         )
     doc = doc.replace("assets/relief.webp", asset("relief.webp", "image/webp"))
+    doc = doc.replace("assets/skull-5.webp", asset("skull-5.webp", "image/webp"))
     if "<script src=" in doc or 'href="style.css"' in doc:
         raise ValueError("Unexpected template")
     Path("Atlas.html").write_text(doc)

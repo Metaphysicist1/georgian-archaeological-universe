@@ -15,8 +15,74 @@ class Public(SimpleHTTPRequestHandler):
         pass
 
 
+def opening(page, mobile):
+    """Use actual wheel and finger input before exercising navigation shortcuts."""
+    page.wait_for_selector("#journey")
+    assert page.locator("main").evaluate("node => node.inert")
+    assert page.locator(".mark img").evaluate("img => img.complete && img.naturalWidth > 0")
+    assert page.locator(".caption h2").inner_text() == "Beneath Georgia"
+    if mobile:
+        session = page.context.new_cdp_session(page)
+        for step in range(9):
+            session.send(
+                "Input.dispatchTouchEvent",
+                {
+                    "type": "touchMove" if step else "touchStart",
+                    "touchPoints": [{"x": 190, "y": 480 - step * 30}],
+                },
+            )
+            page.wait_for_timeout(16)
+        session.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        session.detach()
+    else:
+        page.mouse.move(900, 420)
+        page.mouse.wheel(0, 120)
+
+    def chapter(heading):
+        page.wait_for_function(
+            """s => document.querySelector('.caption h2')?.textContent === s &&
+            document.querySelector('.caption').style.opacity === '1'""",
+            arg=heading,
+        )
+        assert page.evaluate("""() => {
+            const box = document.querySelector('.caption').getBoundingClientRect();
+            const bottom = document.querySelector('.scene-foot').getBoundingClientRect();
+            const scene = document.querySelector('#journey');
+            return box.bottom < bottom.top && scene.scrollWidth <= scene.clientWidth;
+        }""")
+
+    chapter("Dmanisi")
+    page.keyboard.press("ArrowDown")
+    chapter("Skull 5")
+    assert page.locator('.caption a[href$="/24136960/"]').count() == 1
+    page.click(".translate")
+    chapter("თავის ქალა №5")
+    page.click(".translate")
+    page.keyboard.press("ArrowUp")
+    chapter("Dmanisi")
+    page.keyboard.press("Home")
+    chapter("Beneath Georgia")
+    page.keyboard.press("End")
+    chapter("Through time")
+    page.click(".next")
+    page.wait_for_selector("#journey", state="detached")
+    page.wait_for_selector(".handoff", state="detached")
+    assert page.locator("#universe").get_attribute("aria-pressed") == "true"
+    assert page.inner_text("#detail h2") == "Dmanisi"
+    assert "site=dmanisi" in page.url
+    page.reload()
+    page.wait_for_selector(".pin.active")
+    assert page.locator("#journey").count() == 0
+    page.click("#replay")
+    chapter("Beneath Georgia")
+    page.keyboard.press("Escape")
+    assert page.inner_text("#detail h2") == "Dmanisi"
+    assert page.locator("#journey").count() == 0
+    print("Opening passed", "touch" if mobile else "wheel", flush=True)
+
+
 def exercise(browser, origin, width, height):
-    p = browser.new_page(viewport={"width": width, "height": height})
+    p = browser.new_page(viewport={"width": width, "height": height}, has_touch=width < 700, is_mobile=width < 700)
     p.set_default_timeout(3700)
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
@@ -29,14 +95,7 @@ def exercise(browser, origin, width, height):
         ),
     )
     p.goto(origin)
-    p.wait_for_selector(".pin.active")
-    assert p.inner_text("h2") == "Vardzia"
-    companion = p.locator('#deck-explorer')
-    if companion.count():
-        assert companion.get_attribute("href") == "explorer.html"
-        assert p.request.get(origin + "/explorer.html").ok
-    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    assert p.locator('#detail a[href$="/8259"]').count() == 1
+    p.wait_for_selector("#journey")
 
     def audit():
         if Path(".cache/node_modules/axe-core/axe.min.js").exists():
@@ -46,6 +105,19 @@ def exercise(browser, origin, width, height):
             )
             print(width, "axe", issues, flush=True)
             assert not issues
+
+    audit()
+    opening(p, width < 700)
+    p.goto(origin + "/index.html")
+    p.locator("#journey .skip").click()
+    p.wait_for_selector(".pin.active")
+    assert p.inner_text("h2") == "Vardzia"
+    companion = p.locator('#deck-explorer')
+    if companion.count():
+        assert companion.get_attribute("href") == "explorer.html"
+        assert p.request.get(origin + "/explorer.html").ok
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert p.locator('#detail a[href$="/8259"]').count() == 1
 
     audit()
     p.click(".hero")
@@ -135,6 +207,11 @@ if __name__ == "__main__":
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(offline.resolve().as_uri())
+            page.emulate_media(reduced_motion="reduce")
+            page.locator(".route button").nth(2).click()
+            page.wait_for_selector('.caption h2:text("Skull 5")')
+            assert page.locator(".mark img").evaluate("img => img.naturalWidth > 0")
+            page.locator("#journey .skip").click()
             page.wait_for_selector(".pin.active")
             assert page.locator('a[href="explorer.html"]').count() == 0
             assert not page.locator('a[href]').evaluate_all(
