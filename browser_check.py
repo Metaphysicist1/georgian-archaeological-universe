@@ -141,6 +141,12 @@ def exercise(browser, origin, width, height):
         ),
     )
     p.goto(origin)
+    p.wait_for_selector(".spiral canvas")
+    assert p.url == origin + "/"
+    assert p.locator("#journey").count() == 0
+    assert "#10291" in p.inner_text(".skyFoot")
+    p.keyboard.press("Escape")
+    p.click("#replay")
     p.wait_for_selector("#journey")
 
     def audit():
@@ -156,7 +162,7 @@ def exercise(browser, origin, width, height):
     opening(p, width < 700)
     # A missing movie must leave the still, lens, site and controls usable.
     p.route("**/cinema/flight.mp4", lambda route: route.abort())
-    p.goto(origin + "/index.html")
+    p.goto(origin + "/index.html#view=journey")
     p.wait_for_function("document.querySelector('#journey video')?.error")
     assert p.locator(".terrain").evaluate(
         "e => getComputedStyle(e).backgroundImage.includes('flight.webp')"
@@ -266,7 +272,7 @@ if __name__ == "__main__":
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.emulate_media(reduced_motion="reduce")
-            page.goto(offline.resolve().as_uri())
+            page.goto(offline.resolve().as_uri() + "#view=journey")
             page.wait_for_function("document.querySelector('#journey video')?.paused")
             assert page.locator("#journey video").evaluate("v => v.currentTime === 0")
             page.click(".motion")

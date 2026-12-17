@@ -67,6 +67,7 @@ const colors = Object.fromEntries(
   Object.entries(eras).map(([k, v]) => [k, v[3]]),
 );
 const params = new URLSearchParams(location.hash.slice(1));
+let openingHome = !location.hash;
 let ka = params.get("lang") === "ka",
   mode = ["map", "universe", "index"].includes(params.get("view"))
     ? params.get("view")
@@ -621,7 +622,7 @@ function render() {
   });
   if (region) hash.set("region", region);
   if (kind) hash.set("kind", kind);
-  if (!$("#journey")) history.replaceState(null, "", "#" + hash);
+  if (!openingHome && !$("#journey")) history.replaceState(null, "", "#" + hash);
 }
 function modal(html) {
   stop();
@@ -794,7 +795,7 @@ function presentSky() {
     },
     { once: true },
   );
-  history.replaceState(null, "", "#view=constellation&lang=" + T("en", "ka"));
+  if (!openingHome) history.replaceState(null, "", "#view=constellation&lang=" + T("en", "ka"));
 }
 
 async function start() {
@@ -878,9 +879,11 @@ async function start() {
     });
   };
   $("#replay").onclick = opening;
-  if (![...params.keys()].some((key) => key !== "lang")) opening();
+  const home = [...params.keys()].every((key) => key === "lang");
+  if (params.get("view") === "journey") opening();
   init();
-  if (params.get("view") === "constellation") presentSky();
+  if (home || params.get("view") === "constellation") presentSky();
+  openingHome = false;
 }
 start().catch((e) => {
   console.error(e);
