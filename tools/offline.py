@@ -32,7 +32,10 @@ def bundle():
         json.loads((public / f"{name}.json").read_text())
         for name in ["registry", "profiles", "credits"]
     ]
-    images = {key: asset(key + ".jpg", "image/jpeg") for key in tables[2]}
+    images = {
+        key: asset("finds/vani-gold.jpg" if key == "vani" else key + ".jpg", "image/jpeg")
+        for key in tables[2]
+    }
     package = {
         "tables": tables,
         "images": images,
@@ -55,7 +58,6 @@ def bundle():
             f'<script src="{name}.js"></script>', "<script>" + source + "</script>"
         )
     doc = doc.replace("assets/relief.webp", asset("relief.webp", "image/webp"))
-    doc = doc.replace("assets/skull-5.webp", asset("skull-5.webp", "image/webp"))
     if "<script src=" in doc or 'href="style.css"' in doc:
         raise ValueError("Unexpected template")
     Path("Atlas.html").write_text(doc)

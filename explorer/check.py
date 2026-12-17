@@ -3,7 +3,8 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-from playwright.sync_api import sync_playwright, expect
+
+from playwright.sync_api import expect, sync_playwright
 
 bundle = Path(__file__).resolve().parents[1] / "public" / "explorer.html"
 axe = bundle.parent.parent / ".cache" / "node_modules" / "axe-core" / "axe.min.js"
@@ -26,7 +27,34 @@ def exercise(browser, origin, width, height):
             runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}
         })).violations.map(v => v.id)""")
         assert not violations, violations
+    page.locator("#photo").hover()
+    expect(page.locator("#loupe")).to_be_hidden()
+    page.emulate_media(reduced_motion="no-preference")
+    page.mouse.move(0, 0)
+    page.locator("#photo").hover()
+    expect(page.locator("#loupe")).to_be_visible()
+    page.emulate_media(reduced_motion="reduce")
+    expect(page.locator("#loupe")).to_be_hidden()
+    page.locator("#object-photo").focus()
+    page.keyboard.press("Enter")
+    photo = page.locator("#full-photo")
+    expect(photo).to_be_visible()
+    assert photo.evaluate("img => img.naturalHeight >= 2000")
+    original = photo.bounding_box()
+    page.keyboard.press("+")
+    page.wait_for_function("() => lens.getScale() > 1")
+    expect(page.locator("#more")).to_be_visible()
+    page.wait_for_function("w => document.querySelector('#full-photo').getBoundingClientRect().width > w",
+                           arg=original["width"] + 1)
+    page.keyboard.press("ArrowDown")
+    page.wait_for_function("() => lens.getPan().y < 0")
+    page.keyboard.press("0")
+    page.wait_for_function("() => Math.abs(lens.getScale() - 1) < 0.00001 && Math.abs(lens.getPan().y) < 0.001")
+    page.keyboard.press("Escape")
+    expect(page.locator("#object-photo")).to_be_focused()
     page.get_by_role("button", name="Find on map").click()
+    expect(page.locator("#site-history")).to_contain_text("Colchian goldwork")
+    expect(page.locator("#references a").first).to_have_attribute("href", "https://whc.unesco.org/en/tentativelists/5235/")
     assert page.evaluate("view.viewManager.getViewports()[0].longitude") == 42.5
     page.get_by_role("button", name="Dmanisi", exact=True).focus()
     page.keyboard.press("Enter")
@@ -63,7 +91,23 @@ def exercise(browser, origin, width, height):
     page.get_by_role("button", name="Site registry").click()
     assert page.evaluate("view.viewManager.getViewports()[0].pitch") == 43
     page.goto(origin + "/explorer.html")
+    expect(page.locator("#flight")).not_to_have_attribute("src", "cinema/flight.mp4")
+    page.route("**/cinema/flight.mp4", lambda route: route.abort())
+    page.locator("#watch").click()
+    expect(page.locator("#film-error")).to_be_visible()
+    page.unroute("**/cinema/flight.mp4")
+    page.locator("#retry").click()
+    page.wait_for_function("() => flight.currentTime > 0 && flight.videoWidth === 1280")
+    expect(page.locator("#film-error")).to_be_hidden()
+    page.locator("#land").click()
+    expect(page.locator("#film")).to_be_hidden()
+    page.wait_for_function("() => flight.paused")
+    expect(page.locator("#map-title")).to_have_text("Central terrace, Vani")
+    page.locator("#return").click()
+    expect(page.locator("#object-photo")).to_be_focused()
     page.get_by_role("button", name="Dzalisi", exact=True).click()
+    expect(page.locator("#watch")).to_be_hidden()
+    expect(page.locator("#site-history")).to_contain_text("Dionysus and Ariadne")
     page.locator("#open-atlas").click()
     page.wait_for_url("**/index.html#**site=dzalisi")
     expect(page.locator("#detail h2")).to_have_text("Dzalisi")

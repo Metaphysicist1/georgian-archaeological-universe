@@ -10,9 +10,11 @@ Open [the Atlas](http://127.0.0.1:4392/). To use it without a server, run `pytho
 
 ## Opening journey
 
-Scroll or swipe from the terrain to the Dmanisi excavation, [Skull 5](https://pubmed.ncbi.nlm.nih.gov/24136960/) and the epoch clusters. Reverse the gesture to retrace the journey. Arrow keys, Home, End and the chapter names also work. Choose **Explore in 3D** to rotate the universe with Dmanisi selected. The brief ring of points around the photograph is a transition with no spatial meaning. The excavation and cropped fossil photographs show separate views of the site and specimen.
+The Atlas opens in English. Choose **ქა** for Georgian, or open a link ending in `#lang=ka`. Scroll or swipe from the terrain to Vani, inspect the gold headdress ornament and pull back to see its period. Reverse the gesture to retrace the journey. Arrow keys, Home, End and the chapter names also work. Choose **Explore in 3D** to rotate the universe with Vani selected. The brief ring of points around the photograph is a transition with no spatial meaning.
 
-Use **Skip to atlas** or Escape to go straight to the explorer. Select the sun to replay. Links to a specific site, view or filter bypass the opening. The opening follows your reduced-motion setting. The specimen photograph is [Kober’s CC0 image](https://commons.wikimedia.org/wiki/File:Dmanisi_hominin_skull_D4500_and_mandible_D2600._National_Museum_of_Georgia.jpg).
+At **Hidden deer**, move the pointer over the ornament, tap the gold, or drag the lens. With keyboard focus on the magnifier, use the arrows to move and Enter to recenter. Escape or **Skip to atlas** opens the full Atlas. Select the sun to replay. Links to a specific site, view or filter bypass the opening. The opening follows your reduced-motion setting.
+
+The [Fitzwilliam Museum catalogue](https://golden-fleece.fitzmuseum.cam.ac.uk/objects/headdress/) identifies the ornament from Grave 24 at Vani as GNM 1-2005/1. [Adam Jones’s photograph](https://commons.wikimedia.org/wiki/File:Gold_Headdress_-_Pre-Christian_Era_-_Pre-Christian_Gold_Relic_-_Museum_of_Georgia_-_Tbilisi_-_Georgia_(18711160870).jpg) is included unchanged under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). The Atlas crops and magnifies it on screen. These detail views retain the same license. The separate artefact explorer uses its own photographs and credits.
 
 ## Exploring
 

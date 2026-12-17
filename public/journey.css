@@ -329,3 +329,19 @@ canvas.handoff {
 #journey .mark:lang(ka) {
   font-size: clamp(15px, 1.8vw, 22px);
 }
+#journey .loupe {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid #ffe3a2;
+  box-shadow: 0 6px 24px #020d18aa;
+  cursor: crosshair;
+  touch-action: none;
+}
+#journey .loupe:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+#journey .caption small a {
+  white-space: nowrap;
+}

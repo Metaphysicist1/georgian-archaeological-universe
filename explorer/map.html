@@ -1,5 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Georgian Archaeological Universe</title>
+<title>Artefacts of Georgia · Georgian Atlas</title>
+<link rel="icon" href="data:image/svg+xml;base64,SUN_MARK">
+<meta name="description" content="Look closely at the bronze torso from Vani, fly over western Georgia and follow each find to its archaeological record.">
+<!-- FONT_LICENSES -->
 <style>
 body{margin:0;font:14px system-ui;color:var(--foreground,#243845)}
 main{background:#091e29;color:#f5efdd;padding:16px;border-radius:var(--radius,12px);overflow:hidden}
@@ -14,40 +17,88 @@ strong{color:#ffd082}a{color:#8fe0dc}footer{margin-top:10px;font-size:12px;color
 EXHIBIT_STYLE
 </style>
 <main>
-<div class="masthead"><h1>Georgian Archaeological Universe</h1><a id="open-atlas" href="index.html">Open bilingual atlas ↗</a></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<!-- The outline follows Cardy's photograph in its original 330 by 606 frame. -->
+<clipPath id="bronze" clipPathUnits="objectBoundingBox"><path transform="scale(.003030303 .001650165)" d="M108 46L115 46L118 49L123 48L130 54L139 57L147 59L157 62L164 69L170 79Q176 89 208 98Q223 102 227 131L227 141Q215 143 215 160L213 174L210 188Q208 202 209 220L210 262Q209 279 209 297Q211 311 204 330Q205 359 214 388Q220 407 219 424L228 490L230 527L230 557L221 552L215 552L207 550L202 553L194 552L188 558L183 559L178 566L175 565L166 537L149 496L137 453L132 432L128 461L124 487L116 501L112 522L107 535L94 536L90 527L95 557L93 562L85 562L83 559L77 560L69 558L66 529L55 455Q47 406 47 381Q48 349 57 317L66 286Q72 270 69 249L62 212L60 201L51 199L48 191L46 190L44 195L43 202L28 203L23 202L14 204L15 174L20 137Q21 102 38 90Q44 85 61 82L95 69Q103 65 108 46Z"/></clipPath>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+</defs></svg>
+<div class="masthead">
+<h1><img alt="" src="data:image/svg+xml;base64,SUN_MARK">Georgian Atlas</h1>
 <nav id="view-tabs" aria-label="Explorer view"><button id="artefact-mode" type="button" aria-pressed="true">Artefacts</button><button id="registry-mode" type="button" aria-pressed="false">Site registry</button></nav>
-<section id="objects" aria-label="Select an artefact"></section>
+<a id="open-atlas" href="index.html">Open atlas <svg aria-hidden="true"><use href="#out"/></svg></a>
+</div>
 <div id="experience">
+<article id="exhibit" aria-label="Selected artefact">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="scene">
+<div class="story">
+<h2 id="object-title" aria-live="polite"></h2>
+<p id="object-period"></p>
+<p id="object-context"></p>
+<div class="actions">
+<button id="findsite" type="button"><svg aria-hidden="true"><use href="#pin"/></svg>Find on map</button>
+<button id="watch" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><path d="M13 10.5 22 16l-9 5.5Z" fill="currentColor" stroke="none"/></svg>Fly over Vani<span>0:13</span></button>
+</div>
+<a id="object-source" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<div class="display">
+<div class="instrument" aria-hidden="true">
+<svg viewBox="0 0 500 500"><circle cx="250" cy="250" r="238" stroke-dasharray=".8 6.677" stroke-width="7"/><circle cx="250" cy="250" r="229"/><circle cx="250" cy="250" r="200" stroke-dasharray="2 8"/><path d="M250 0v34m0 432v34M0 250h34m432 0h34"/></svg>
+</div>
+<button id="object-photo" type="button" aria-label="Inspect · Enlarge photograph" aria-haspopup="dialog">
+<img id="photo"><canvas id="loupe" width="360" height="360" hidden aria-hidden="true"></canvas><span><svg aria-hidden="true"><use href="#expand"/></svg>Inspect</span>
+</button>
+</div>
+</div>
+<div class="rail">
+<section id="objects" aria-label="Select an artefact"></section>
+<div class="plate"><span id="object-id"></span><span id="place"></span></div>
+</div>
+</article>
 <div id="map-panel">
 <div id="registry-filters" hidden>
 <header><input id="query" type="search" aria-label="Search records" placeholder="Site, region or ID"><select id="epoch" aria-label="Period"></select>
 <select id="quality" aria-label="Location status"><option value="">All locations</option><option value="yes">Uncertain only</option><option value="no">Unflagged only</option></select></header>
 <section id="legend"><b id="total" aria-live="polite"></b><strong>● Unflagged</strong><span>○ Uncertain</span><button id="tilt" aria-pressed="false">3D density</button><button id="reset">Reset</button></section>
 </div>
+<div id="map-heading"><img id="map-photo" alt=""><div><h2 id="map-title" aria-live="polite"></h2><span id="map-fact"></span></div>
+<a id="overview" href="#stage">All find sites</a><button type="button" id="return">Back to object</button></div>
 <div id="stage" role="region" aria-label="Archaeology map of Georgia"></div>
-<p id="map-caption">Pins mark excavation sites. The map uses site-level precision.</p>
+<div id="field-notes">
+<p id="map-caption">Pins show approximate site locations.</p>
+<div id="place-history">
+<h3 id="site-name"></h3>
+<p id="period"></p>
+<p id="site-history"></p>
+<div id="references"></div>
+</div>
+</div>
 <div id="registry-detail" hidden>
 <section><select id="pick" aria-label="Matching registry records"></select><a target="_blank" rel="noopener noreferrer" id="source">Open registry ↗</a></section>
 <label id="nearby" hidden>Records sharing this point <select id="peers"></select></label>
 <p id="info" aria-live="polite"></p>
 </div>
 </div>
-<aside id="exhibit" aria-label="Selected artefact">
-<button id="object-photo" type="button" aria-label="Enlarge photograph"><img id="photo"></button>
-<div class="card-inner">
-<div class="kicker" id="object-period"></div>
-<h2 id="object-title" aria-live="polite"></h2>
-<div class="kicker" id="object-id"></div>
-<p id="object-context"></p>
-<section><button id="findsite" type="button">Find on map</button><a id="overview" href="#stage">All find sites</a></section>
-<p><a id="object-source" target="_blank" rel="noopener noreferrer"></a></p>
-<div class="credit"><a id="photo-credit" target="_blank" rel="noopener noreferrer"></a> · <a id="photo-license" target="_blank" rel="noopener noreferrer">Licence</a></div>
 </div>
-</aside>
-</div>
-<footer>Georgia heritage registry · Rounded locations · Terrain: Mapzen contributors · Natural Earth · deck.gl</footer>
-<dialog id="photo-dialog" aria-label="Artefact photograph"><form method="dialog"><button>Close photo</button></form><img id="full-photo"></dialog>
+<footer><span id="rights"><a id="photo-credit" target="_blank" rel="noopener noreferrer"></a> · <a id="photo-license" target="_blank" rel="noopener noreferrer">Licence</a></span>
+<span>Georgia heritage registry · Rounded locations · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">Mapzen terrain credits</a> · Natural Earth · deck.gl</span></footer>
+<dialog id="photo-dialog" aria-label="Artefact photograph">
+<form method="dialog"><span id="caption"></span><button>Close photo</button></form>
+<div id="viewport"><img id="full-photo" draggable="false"></div>
+<div class="zoom-tools"><button id="less" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="more" aria-label="Zoom in">+</button><span>Drag or use arrow keys to pan</span></div>
+</dialog>
+<dialog id="film" aria-labelledby="film-title">
+<form method="dialog"><h2 id="film-title">Toward Vani</h2><button>Close film</button></form>
+<video id="flight" controls playsinline preload="none" aria-label="Silent terrain flight" aria-describedby="description" poster="data:image/webp;base64,FILM_STILL"></video>
+<div id="film-error" hidden role="status">Film unavailable. Check your connection or keep the cinema folder beside the explorer. <button id="retry">Retry</button></div>
+<p id="description">A descent from the Lesser Caucasus toward Vani, with the Greater Caucasus on the horizon. Rendered from Mapzen elevation data with heights scaled by 1.65. The light and haze are simulated.</p>
+<button type="button" id="land">Locate Vani on the map</button>
+</dialog>
 </main>
+<script>PANZOOM_JS</script>
 <script>DECK_JS</script>
 <script>
 const $=id=>document.getElementById(id), rows=REGISTRY_DATA, image='data:image/webp;base64,RELIEF_DATA';
@@ -78,7 +129,7 @@ function detail(r){
 function layers(){
  const points={data,getPosition:position,pickable:true,onClick:({object})=>{if(object){detail(object);draw()}},getRadius:1800,radiusMinPixels:3,radiusMaxPixels:8};
  const relief = new deck.BitmapLayer({id:'terrain',image,bounds:[36.5625,latitude(99),50.625,latitude(91)],_imageCoordinateSystem:deck.COORDINATE_SYSTEM.CARTESIAN});
- if (artefactMode) return [relief, ...artefactLayers()];
+ if (artefactMode) return [relief];
  return [relief,
  raised?new deck.HexagonLayer({id:'density',data,getPosition:position,radius:7000,extruded:true,elevationRange:[0,42000],colorRange:[[47,126,133],[69,179,174],[155,206,171],[251,203,119],[255,146,77],[250,91,59]],pickable:true}):
  new deck.ScatterplotLayer({...points,id:'sites',stroked:true,lineWidthMinPixels:1.2,getLineColor:r=>r.precise?[255,210,120,195]:[99,239,239,220],getFillColor:r=>r.precise?[255,183,83,175]:[9,35,48,125]}),
