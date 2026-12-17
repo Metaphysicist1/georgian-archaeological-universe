@@ -1,0 +1,8 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "scripts": [
+    {"name":"Start atlas", "command":"python3 -m http.server 4392 --bind 127.0.0.1 --directory public", "icon":"play"},
+    {"name":"Package offline atlas", "command":"python3 tools/offline.py", "icon":"build"},
+    {"name":"Check atlas", "command":"python3 -m unittest -v && python3 browser_check.py", "icon":"test"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sha256": {
+    "points.json": "65d5c7fd3d616d774497f3cdb44d9702f91b1806339b0956130deb30d0393335",
+    "points.zip": "cd6fad03a874ff4c065f0edfe279561a6679ae0c85d26a62a8e7dc378141b17a"
+  },
+  "total": 20724,
+  "selected": 3175,
+  "shortened": {
+    "Name": 3,
+    "Period": 435
+  },
+  "uncertain": 972,
+  "epochs": {
+    "medieval": 823,
+    "unknown": 1609,
+    "iron": 177,
+    "paleo": 60,
+    "bronze": 488,
+    "classical": 225,
+    "modern": 61,
+    "neo": 11
+  }
+}

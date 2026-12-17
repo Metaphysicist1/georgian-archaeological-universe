@@ -1,0 +1,50 @@
+[
+  {
+    "site": "Vani",
+    "type": "Bronze sculpture",
+    "title": "Bronze torso of a youth",
+    "date": "Probably 2nd century BCE",
+    "spot": "Central terrace, Vani",
+    "text": "Excavators found the torso in 1988 alongside fragments of other bronze statues.",
+    "id": "GNM 2:996-43",
+    "src": "https://golden-fleece.fitzmuseum.cam.ac.uk/objects/torso-of-a-youth",
+    "srcName": "Fitzwilliam catalogue",
+    "credit": "Jonathan Cardy · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "photo": "https://commons.wikimedia.org/wiki/File:Van_bronze_Torso.jpg",
+    "siteId": "vani",
+    "asset": "vani.jpg"
+  },
+  {
+    "site": "Dmanisi",
+    "type": "Hominin fossil",
+    "title": "Skull 5",
+    "date": "About 1.8 million years ago",
+    "spot": "Dmanisi excavation site",
+    "text": "The cranium and mandible together form an unusually complete early Homo skull.",
+    "id": "D4500 cranium · D2600 mandible",
+    "src": "https://pubmed.ncbi.nlm.nih.gov/24136960/",
+    "srcName": "Published specimen record",
+    "credit": "Kober · CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "photo": "https://commons.wikimedia.org/wiki/File:Dmanisi_hominin_skull_D4500_and_mandible_D2600._National_Museum_of_Georgia.jpg",
+    "siteId": "dmanisi",
+    "asset": "skull-5.webp"
+  },
+  {
+    "site": "Dzalisi",
+    "type": "Mosaic in situ",
+    "title": "Dionysus and Ariadne",
+    "date": "Roman period",
+    "spot": "Dzalisi archaeological site",
+    "text": "A mosaic floor depicts Dionysus and Ariadne in a banquet scene, with Greek inscriptions.",
+    "id": "Architectural floor mosaic",
+    "src": "https://www.krukowski-center.uw.edu.pl/research/dzalisi",
+    "srcName": "Excavation project",
+    "credit": "Unknown author · public domain",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "photo": "https://commons.wikimedia.org/wiki/File:Dzalisi_mosaic_(2).jpg",
+    "siteId": "dzalisi",
+    "asset": "dzalisi.jpg"
+  }
+]

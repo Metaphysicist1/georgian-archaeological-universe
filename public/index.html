@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Georgian Archaeological Universe</title>
+    <link rel="icon" href="assets/sun.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="assets/sun.svg" width="44" height="44" alt="" />
+        <h1>Georgian Archaeological Universe</h1>
+      </div>
+      <nav id="nav" aria-label="View"></nav>
+      <div class="end">
+        <a id="deck-explorer" href="explorer.html" aria-label="Artefacts · არტეფაქტები">Artefacts</a>
+        <button id="lang">ქა</button><button id="about"></button>
+      </div>
+    </header>
+    <main>
+      <div id="stage">
+        <canvas
+          tabindex="0"
+          id="sky"
+          aria-label="Explore the map with arrow keys and plus or minus. Browse all records in the index."
+        ></canvas>
+        <div id="labels"></div>
+        <div id="tip" hidden></div>
+      </div>
+      <div class="toolbar">
+        <div id="searchBox">
+          <label id="glass" for="query"></label
+          ><input
+            id="query"
+            type="search"
+            autocomplete="off"
+            placeholder="Search sites and regions"
+          /><kbd>/</kbd>
+        </div>
+        <button id="filters"></button>
+        <div id="results" class="dropdown" hidden></div>
+        <div id="choices" class="dropdown" hidden></div>
+      </div>
+      <div id="count" aria-live="polite"></div>
+      <div id="catalog" hidden></div>
+      <div id="controls"></div>
+      <div id="hint"></div>
+      <aside id="detail" hidden></aside>
+      <div id="empty" hidden></div>
+    </main>
+    <footer>
+      <div id="player"></div>
+      <div id="track"></div>
+    </footer>
+    <dialog id="dialog"></dialog>
+    <script src="sky.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "dmanisi",
+    "name": "Dmanisi",
+    "ka": "დმანისი",
+    "region": "Kvemo Kartli",
+    "lat": 41.34,
+    "lon": 44.35,
+    "type": "Hominin site",
+    "phases": [
+      {
+        "epoch": "paleo",
+        "date": "Lower Palaeolithic · about 1.8 million years ago",
+        "text": "Early hominin skulls, animal fossils and stone tools came from deposits beneath the medieval town. Stone flakes in deeper levels record repeated visits before the layer that yielded the skulls.",
+        "ka": "შუა საუკუნეების ნაქალაქარის ქვემოთ ადრეული ჰომინინების თავის ქალები, ცხოველთა ნამარხები და ქვის იარაღები აღმოაჩინეს. უფრო ღრმა ფენებში ნაპოვნი ქვის ანატკეცები მოწმობს, რომ ადამიანები ამ ადგილს თავის ქალების შემცველი ფენის ჩამოყალიბებამდეც არაერთხელ სტუმრობდნენ.",
+        "dateKa": "ქვედა პალეოლითი · დაახლოებით 1,8 მილიონი წლის წინ"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Georgian National Museum · Dmanisi Museum-Reserve",
+        "url": "https://museum.ge/files/broshurebi/brochure_-_geo.pdf#page=10",
+        "note": "Georgian-language museum account dates the hominin and animal fossils and tools to about 1.8 million years ago."
+      },
+      {
+        "title": "PNAS · Earliest human occupations at Dmanisi",
+        "url": "https://portalrecerca.uab.cat/ca/publications/earliest-human-occupations-at-dmanisi-georgian-caucasus-dated-to-/",
+        "note": "Dates stone-tool horizons and documents occupation before the main hominin fossil deposit."
+      },
+      {
+        "title": "UNESCO World Heritage Centre · Dmanisi Hominid Archaeological Site",
+        "url": "https://whc.unesco.org/en/tentativelists/5225/",
+        "note": "Describes early Pleistocene fossils and artefacts beneath the medieval settlement."
+      }
+    ],
+    "agency": 16463
+  },
+  {
+    "id": "ortvale-klde",
+    "name": "Ortvale Klde",
+    "ka": "ორთვალა კლდე",
+    "region": "Imereti",
+    "lat": 42.32,
+    "lon": 43.25,
+    "type": "Rock shelter",
+    "phases": [
+      {
+        "epoch": "paleo",
+        "date": "Late Middle to Early Upper Palaeolithic · about 48,000–44,000 years ago",
+        "text": "Two sets of stone-tool traditions appear in successive layers at this shelter near Chiatura. Radiocarbon dates and microscopic traces of volcanic ash help place the transition in time.",
+        "ka": "ჭიათურის მახლობლად, კლდოვანი თავშესაფრის ერთმანეთის მომდევნო ფენებში ქვის იარაღების დამზადების ორი განსხვავებული ტრადიცია ჩანს. რადიონახშირბადული თარიღები და ვულკანური ფერფლის მიკროსკოპული ნაწილაკები ამ გადასვლის დათარიღებაში გვეხმარება.",
+        "dateKa": "შუა პალეოლითის მიწურულიდან ზედა პალეოლითის დასაწყისამდე · დაახლოებით 48 000–44 000 წლის წინ"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Journal of Human Evolution · A revised chronology for Ortvale Klde",
+        "url": "https://pure.rug.nl/ws/portalfiles/portal/156125664/78456446_6125519_2021_Cullen_et_al_JHE.pdf",
+        "note": "Models the end of late Middle Palaeolithic occupation and the arrival of Early Upper Palaeolithic assemblages."
+      },
+      {
+        "title": "Antiquity · Middle Palaeolithic occupations in South Caucasus",
+        "url": "https://www.cambridge.org/core/journals/antiquity/article/ormagi-ekhi-georgia-and-middle-palaeolithic-occupations-in-south-caucasus/7E48EDA7D41C70272D67B26BD37E60BB",
+        "note": "Independently places Ortvale Klde among Georgia’s dated late Middle Palaeolithic sites."
+      },
+      {
+        "title": "Georgian National Agency for Cultural Heritage Preservation · Qvirila valley caves",
+        "url": "https://www.heritagesites.ge/uploads/files/5c248806c5829.pdf#page=146",
+        "note": "Georgian-language study maps Ortvale Klde in the Chiatura area."
+      }
+    ]
+  },
+  {
+    "id": "dzudzuana",
+    "name": "Dzudzuana Cave",
+    "ka": "ძუძუანას მღვიმე",
+    "region": "Imereti",
+    "lat": 42.31,
+    "lon": 43.3,
+    "type": "Cave",
+    "phases": [
+      {
+        "epoch": "paleo",
+        "date": "Upper Palaeolithic · between about 35,000 and 13,000 years ago",
+        "text": "Radiocarbon dates distinguish several episodes of occupation in the cave near Mghvimevi. Stone blades, bone tools and perforated ornaments record activities that left different traces in each layer.",
+        "ka": "რადიონახშირბადული თარიღები მღვიმევის მახლობლად მდებარე მღვიმის გამოყენების რამდენიმე ეპიზოდს გამოყოფს. ქვის პირები, ძვლის იარაღები და გახვრეტილი სამკაულები გვიჩვენებს, რა საქმიანობის კვალი დარჩა სხვადასხვა ფენაში.",
+        "dateKa": "ზედა პალეოლითი · დაახლოებით 35 000–13 000 წლის წინ"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Antiquity · Dzudzuana, an Upper Palaeolithic cave site",
+        "url": "https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0003598X0006779X/resource/name/S0003598X0006779Xsup001.pdf",
+        "note": "Describes the radiocarbon sequence, stone and bone tools, and ornaments."
+      },
+      {
+        "title": "PLOS One · Personal ornaments from Satsurblia and Dzudzuana",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0258974",
+        "note": "Documents ornaments and summarizes the cave’s Upper Palaeolithic layers and dates."
+      },
+      {
+        "title": "Georgia Travel · Dzudzuana Cave",
+        "url": "https://georgia.travel/dzudzuana-cave",
+        "note": "Locates the cave near Mghvimevi and identifies its Upper Palaeolithic finds."
+      }
+    ],
+    "agency": 8647
+  },
+  {
+    "id": "satsurblia",
+    "name": "Satsurblia Cave",
+    "ka": "საწურბლიას მღვიმე",
+    "region": "Imereti",
+    "lat": 42.39,
+    "lon": 42.6,
+    "type": "Cave",
+    "phases": [
+      {
+        "epoch": "paleo",
+        "date": "Upper Palaeolithic · about 25,500–24,400 and 17,900–16,200 years ago",
+        "text": "Dated occupation layers near Kumistavi fall on either side of the coldest interval of the last ice age. The later layers contain small stone blades and points made by hunter-gatherers.",
+        "ka": "ყუმისთავთან მდებარე მღვიმის დათარიღებული ფენები ბოლო გამყინვარების ყველაზე ცივ მონაკვეთამდე და მის შემდეგ ადამიანის ყოფნას ასახავს. გვიანდელ ფენებში მონადირე-შემგროვებლების დამზადებული ქვის პატარა პირები და წვეტანები აღმოჩნდა.",
+        "dateKa": "ზედა პალეოლითი · დაახლოებით 25 500–24 400 და 17 900–16 200 წლის წინ"
+      }
+    ],
+    "sources": [
+      {
+        "title": "PLOS One · Satsurblia and the Last Glacial Maximum",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0111271",
+        "note": "Dates two sequences of Upper Palaeolithic occupation and describes the later bladelet tools."
+      },
+      {
+        "title": "Nature Communications · Upper Palaeolithic genomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26567969/",
+        "note": "Reports a Late Upper Palaeolithic individual from Satsurblia."
+      },
+      {
+        "title": "Agency of Protected Areas · Satsurblia Cave Natural Monument",
+        "url": "https://nationalparks.ge/en/site/prometheuscave/toSeeInner/13",
+        "note": "Identifies the cave with the Kumistavi locality in Tskaltubo Municipality."
+      }
+    ],
+    "agency": 16794
+  },
+  {
+    "id": "kotias-klde",
+    "name": "Kotias Klde",
+    "ka": "კოტიას კლდე",
+    "region": "Imereti",
+    "lat": 42.22,
+    "lon": 43.31,
+    "type": "Rock shelter",
+    "phases": [
+      {
+        "epoch": "paleo",
+        "date": "Mesolithic · approximately 12,400–9,500 years ago",
+        "text": "Small triangular tools and bear bones in the shelter’s deposits provide evidence of Mesolithic hunting. A later Mesolithic burial yielded ancient DNA used to study Caucasus hunter-gatherers.",
+        "ka": "თავშესაფრის ფენებში აღმოჩენილი მცირე სამკუთხა იარაღები და დათვის ძვლები მეზოლითში ნადირობის შესახებ გვაწვდის ცნობებს. უფრო გვიანდელი მეზოლითური სამარხიდან მიღებული უძველესი დნმ კავკასიელი მონადირე-შემგროვებლების შესასწავლად გამოიყენეს.",
+        "dateKa": "მეზოლითი · დაახლოებით 12 400–9 500 წლის წინ"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Paléorient · Mesolithic Hunters at Kotias Klde",
+        "url": "https://weizmann.esploro.exlibrisgroup.com/esploro/outputs/journalArticle/Mesolithic-Hunters-at-Kotias-Klde-Western/993262775103596",
+        "note": "Describes Mesolithic triangles and hunted bear remains in layer B."
+      },
+      {
+        "title": "Nature Communications · Upper Palaeolithic genomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26567969/",
+        "note": "Reports DNA from a Mesolithic individual buried at Kotias Klde."
+      }
+    ],
+    "agency": 8645
+  },
+  {
+    "id": "gadachrili-gora",
+    "name": "Gadachrili Gora",
+    "ka": "გადაჭრილი გორა",
+    "region": "Kvemo Kartli",
+    "lat": 41.39,
+    "lon": 44.82,
+    "type": "Settlement mound",
+    "phases": [
+      {
+        "epoch": "neo",
+        "date": "Neolithic · 6th millennium BCE",
+        "text": "Excavations near Imiri uncovered clusters of mudbrick buildings and fragments of large jars. Chemical traces absorbed into the pottery are evidence for early grape wine.",
+        "ka": "იმირის მახლობლად გათხრებისას ალიზის ნაგებობათა ჯგუფები და დიდი თიხის ჭურჭლის ნატეხები აღმოაჩინეს. კერამიკაში შეწოვილი ქიმიური ნივთიერებების კვალი ყურძნის ღვინის ადრეული დამზადების ერთ-ერთი მტკიცებულებაა.",
+        "dateKa": "ნეოლითი · ძვ. წ. VI ათასწლეული"
+      }
+    ],
+    "sources": [
+      {
+        "title": "PNAS · Early Neolithic wine of Georgia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715782/",
+        "note": "Reports chemical analyses of jar fragments from dated Neolithic contexts."
+      },
+      {
+        "title": "Marneuli Municipality · Imiri’s Gadachrili Gora",
+        "url": "https://marneuli.gov.ge/index.php?m=618&rec_id=3678",
+        "note": "Georgian-language municipal account confirms the Imiri locality and sixth-millennium BCE vessels."
+      },
+      {
+        "title": "Quaternary International · Architecture and organisation at Gadachrili Gora",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1040618215001056",
+        "note": "Describes construction and the layout of the Neolithic settlement."
+      }
+    ],
+    "agency": 8182
+  },
+  {
+    "id": "shulaveris-gora",
+    "name": "Shulaveris Gora",
+    "ka": "შულავერის გორა",
+    "region": "Kvemo Kartli",
+    "lat": 41.4,
+    "lon": 44.8,
+    "type": "Settlement mound",
+    "phases": [
+      {
+        "epoch": "neo",
+        "date": "Neolithic · 6th millennium BCE",
+        "text": "This mound gave its name to the Georgian part of the Shulaveri–Shomutepe tradition. Grinding and crushing stones illustrate daily work in the settlement, and analyses of jar fragments found evidence for grape wine.",
+        "ka": "ამ გორამ სახელი მისცა შულავერ–შომუთეფეს ტრადიციის ქართულ ნაწილს. საფქვავი და დასანაყი ქვები დასახლების ყოველდღიურ საქმიანობას ასახავს, თიხის ჭურჭლის ნატეხების ანალიზმა კი ყურძნის ღვინის კვალი გამოავლინა.",
+        "dateKa": "ნეოლითი · ძვ. წ. VI ათასწლეული"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Legislative Herald of Georgia · Shulaveris Gora designation",
+        "url": "https://www.matsne.gov.ge/ka/document/view/3335482",
+        "note": "Georgian-language heritage order identifies the Neolithic mound in Marneuli Municipality."
+      },
+      {
+        "title": "Journal of Lithic Studies · Ground stone tools in the Southern Caucasus",
+        "url": "https://journals.ed.ac.uk/lithicstudies/article/download/3086/7432/18741#page=7",
+        "note": "Illustrates Neolithic crushing and abrading tools from Shulaveris Gora."
+      },
+      {
+        "title": "PNAS · Early Neolithic wine of Georgia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715782/",
+        "note": "Studies residue in Neolithic jars from Shulaveris Gora and Gadachrili Gora."
+      }
+    ],
+    "agency": 12582
+  },
+  {
+    "id": "arukhlo",
+    "name": "Arukhlo I",
+    "ka": "არუხლო I",
+    "region": "Kvemo Kartli",
+    "lat": 41.47,
+    "lon": 44.69,
+    "type": "Settlement mound",
+    "phases": [
+      {
+        "epoch": "neo",
+        "date": "Neolithic · 6th millennium BCE",
+        "text": "Near Nakhiduri, archaeologists uncovered round mudbrick buildings and ditches. Rebuilding within the same mound helps trace how an early farming settlement changed over time.",
+        "ka": "ნახიდურის მახლობლად არქეოლოგებმა ალიზის მრგვალი ნაგებობები და თხრილები გამოავლინეს. ერთსა და იმავე გორაზე ნაგებობების განახლების კვალი ადრეული სამიწათმოქმედო დასახლების ცვლილებებზე დაკვირვების საშუალებას გვაძლევს.",
+        "dateKa": "ნეოლითი · ძვ. წ. VI ათასწლეული"
+      }
+    ],
+    "sources": [
+      {
+        "title": "German Archaeological Institute · Aruchlo",
+        "url": "https://www.dainst.org/en/research/projects/noslug/1844",
+        "note": "Summarizes excavation of the sixth-millennium BCE mound, its architecture and ditches."
+      },
+      {
+        "title": "National Parliamentary Library of Georgia · Archaeology of Kvemo Kartli, Arukhlo",
+        "url": "https://dspace.nplg.gov.ge/bitstream/1234/174687/1/Cigni_I.pdf#page=89",
+        "note": "Georgian excavation volume identifies Arukhlo I as a Neolithic settlement and summarizes fieldwork."
+      }
+    ],
+    "agency": 13580
+  },
+  {
+    "id": "imiris-gora",
+    "name": "Imiris Gora",
+    "ka": "იმირის გორა",
+    "region": "Kvemo Kartli",
+    "lat": 41.39,
+    "lon": 44.83,
+    "type": "Settlement mound",
+    "phases": [
+      {
+        "epoch": "neo",
+        "date": "Neolithic · 6th millennium BCE",
+        "text": "This early farming settlement stood near the Khrami. Its stone tools include circular grinding slabs and polishers, evidence of the different tasks carried out at the mound.",
+        "ka": "ეს ადრეული სამიწათმოქმედო დასახლება ხრამთან მდებარეობდა. ქვის იარაღებს შორისაა მრგვალი საფქვავი ქვები და საპრიალებლები, რომლებიც ნამოსახლარზე შესრულებულ სხვადასხვა სამუშაოს ასახავს.",
+        "dateKa": "ნეოლითი · ძვ. წ. VI ათასწლეული"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Georgian National Academy of Sciences · Imiris Gora",
+        "url": "https://georgianencyclopedia.ge/en/form_eng/971",
+        "note": "Identifies the village locality and the sixth-millennium BCE farming settlement."
+      },
+      {
+        "title": "Journal of Lithic Studies · Ground stone tools in the Southern Caucasus",
+        "url": "https://journals.ed.ac.uk/lithicstudies/article/download/3086/7432/18741#page=7",
+        "note": "Illustrates Late Neolithic grinding and polishing implements from Imiris Gora."
+      },
+      {
+        "title": "Legislative Herald of Georgia · Imiris Gora designation",
+        "url": "https://www.matsne.gov.ge/ka/document/view/3335482",
+        "note": "Georgian-language heritage order lists this as a distinct Neolithic mound near Imiri."
+      }
+    ],
+    "agency": 12586
+  },
+  {
+    "id": "khramis-didi-gora",
+    "name": "Khramis Didi Gora",
+    "ka": "ხრამის დიდი გორა",
+    "region": "Kvemo Kartli",
+    "lat": 41.33,
+    "lon": 44.93,
+    "type": "Settlement mound",
+    "phases": [
+      {
+        "epoch": "neo",
+        "date": "Late Neolithic · approximately 5700–5400 BCE",
+        "text": "Near the junction of the Khrami and Debeda rivers, this mound is unusually large for a Neolithic settlement of the region. Excavated levels preserve round buildings, and dates from animal remains help establish when the settlement was occupied.",
+        "ka": "ხრამისა და დებედის შესართავთან მდებარე ეს გორა რეგიონის ნეოლითურ დასახლებებს შორის ზომით გამოირჩევა. გათხრილ ფენებში მრგვალი ნაგებობებია შემორჩენილი, ცხოველთა ნაშთების დათარიღება კი დასახლების გამოყენების დროის განსაზღვრაში გვეხმარება.",
+        "dateKa": "გვიანი ნეოლითი · დაახლოებით ძვ. წ. 5700–5400 წლები"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Bioarchaeology of the Near East · Human remains from Khramis Didi Gora",
+        "url": "https://www.anthropology.uw.edu.pl/19/bne-19-09.pdf",
+        "note": "Gives the river confluence locality and a recent Late Neolithic radiocarbon range."
+      },
+      {
+        "title": "Quaternary International · Colour of the past in South Caucasus",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1040618223001039",
+        "note": "Describes the mound’s size, round architecture and Neolithic cultural setting."
+      }
+    ],
+    "agency": 26552
+  },
+  {
+    "id": "chobareti",
+    "name": "Chobareti",
+    "ka": "ჭობარეთი",
+    "region": "Samtskhe-Javakheti",
+    "lat": 41.58,
+    "lon": 43.13,
+    "type": "Terraced settlement",
+    "phases": [
+      {
+        "epoch": "bronze",
+        "date": "Early Bronze Age · late 4th to early 3rd millennium BCE",
+        "text": "Stone houses and burials were excavated on a hillside above Chobareti. Grinding stones and sickle blades record the work of farming at this highland Kura–Araxes settlement.",
+        "ka": "ჭობარეთის ზემოთ, ფერდობზე, ქვის სახლები და სამარხები გათხარეს. საფქვავი ქვები და ნამგლის პირები მთიანეთში მდებარე მტკვარ–არაქსის კულტურის ამ დასახლებაში მიწათმოქმედების კვალს ინახავს.",
+        "dateKa": "ადრებრინჯაოს ხანა · ძვ. წ. IV ათასწლეულის ბოლო – III ათასწლეულის დასაწყისი"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Georgian National Agency for Cultural Heritage Preservation · Chobareti field report",
+        "url": "https://www.heritagesites.ge/uploads/files/611a1cf0d4dd1.pdf#page=120",
+        "note": "Reports Early Bronze Age buildings, burials and agricultural tools in Georgian and English."
+      },
+      {
+        "title": "Antiquity · Bayesian perspectives on the Kura–Araxes phenomenon",
+        "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/55109565BCEB27B64CA6B42335F9411E/S0003598X25102585a.pdf/origins-endings-and-temporal-pluralities-bayesian-perspectives-on-the-kura-araxes-phenomenon.pdf#page=8",
+        "note": "Models the chronology of Chobareti’s Kura–Araxes occupation."
+      }
+    ],
+    "agency": 12945
+  },
+  {
+    "id": "kvatskhelebi",
+    "name": "Kvatskhelebi",
+    "ka": "კვაცხელები",
+    "region": "Shida Kartli",
+    "lat": 42.0,
+    "lon": 44.1,
+    "type": "Settlement",
+    "phases": [
+      {
+        "epoch": "bronze",
+        "date": "Early Bronze Age · 3rd millennium BCE",
+        "text": "Excavations near Urbnisi revealed houses, open spaces and a few burials belonging to a Kura–Araxes village. Repeated building across several occupation levels lets archaeologists compare the layout of the village over time.",
+        "ka": "ურბნისთან გათხრებმა მტკვარ–არაქსის კულტურის სოფლის სახლები, ღია სივრცეები და რამდენიმე სამარხი გამოავლინა. სხვადასხვა ფენაში შემორჩენილი ნაგებობები არქეოლოგებს სოფლის გეგმის ცვლილებებზე დაკვირვების საშუალებას აძლევს.",
+        "dateKa": "ადრებრინჯაოს ხანა · ძვ. წ. III ათასწლეული"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Harvard University · Kvatskhelebi, an Early Bronze Age village",
+        "url": "https://whitelevy.fas.harvard.edu/kvatskhelebi-early-bronze-age-village-shida-kartli-region-georgia",
+        "note": "Locates the settlement near Urbnisi and describes houses, open areas and burials."
+      },
+      {
+        "title": "Ca’ Foscari University of Venice · New radiocarbon dates from Kvatskhelebi",
+        "url": "https://pric.unive.it/fileadmin/user_upload/archeological-research-caucasus/doc/TimingCulturalChanges_Jan2022.pdf#page=18",
+        "note": "Reports four principal Early Bronze Age occupation phases in the Kura–Araxes sequence."
+      }
+    ]
+  },
+  {
+    "id": "tsikhiagora",
+    "name": "Tsikhiagora",
+    "ka": "ციხიაგორა",
+    "region": "Shida Kartli",
+    "lat": 41.86,
+    "lon": 44.45,
+    "type": "Settlement mound",
+    "phases": [
+      {
+        "epoch": "bronze",
+        "date": "Early Bronze Age · 3rd millennium BCE",
+        "text": "The mound near Kavtiskhevi preserves several generations of buildings. In its Early Bronze Age layers, Kura–Araxes houses underlie deposits that show how pottery and building practices changed later in the millennium.",
+        "ka": "კავთისხევის მახლობლად, გორაზე, სხვადასხვა დროს აგებული ნაგებობებია შემორჩენილი. ადრეული ბრინჯაოს ხანის ფენებში მტკვარ–არაქსის კულტურის სახლებს ზემოდან ფარავს ფენები, რომლებიც იმავე ათასწლეულში კერამიკისა და მშენებლობის წესის ცვლილებებს ასახავს.",
+        "dateKa": "ადრებრინჯაოს ხანა · ძვ. წ. III ათასწლეული"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Shota Rustaveli National Science Foundation · Tsikhiagora excavation monograph",
+        "url": "https://rustaveli.org.ge/res/docs/24d532d12bca8d24ce225b012d068fb2d6eefd05.pdf#page=49",
+        "note": "Locates the site at Kavtiskhevi and identifies the Early Bronze Age stratigraphy."
+      },
+      {
+        "title": "New York University Digital South Caucasus Collection · Archaeological sites of Kavtiskhevi",
+        "url": "https://dscc.its.nyu.edu/node/11",
+        "note": "Catalogues the Georgian-language excavation monograph on the Kura–Araxes settlement."
+      },
+      {
+        "title": "Journal of Archaeological Science Reports · Evidence for textile production in Rabati",
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/187072/1/Bedianishvilli%20et%20al_2022_textiles%20Rabati.pdf#page=3",
+        "note": "Independently places Tsikhiagora on a map of Bronze Age sites with Early Kurgan remains."
+      }
+    ],
+    "agency": 22771
+  },
+  {
+    "id": "rabati-zveli",
+    "name": "Rabati at Zveli",
+    "ka": "ზველის რაბათი",
+    "region": "Samtskhe-Javakheti",
+    "lat": 41.58,
+    "lon": 43.15,
+    "type": "Settlement mound",
+    "phases": [
+      {
+        "epoch": "bronze",
+        "date": "Bedeni phase · approximately 2400–2000 BCE",
+        "text": "Loom weights and spindle whorls found at Rabati provide evidence for spinning and weaving in a settled community. The finds come from the Bedeni phase, a period also known for its large burial mounds.",
+        "ka": "რაბათში ნაპოვნი საქსოვი დაზგის საწაფები და თითისტარის მრგვალი სიმძიმეები მიანიშნებს, რომ დასახლებაში ძაფს ართავდნენ და ქსოვდნენ. ნივთები ბედენის ფაზას ეკუთვნის, რომელიც დიდი გორასამარხებითაც არის ცნობილი.",
+        "dateKa": "ბედენის პერიოდი · დაახლოებით ძვ. წ. 2400–2000 წლები"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Journal of Archaeological Science Reports · Evidence for textile production in Rabati",
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/187072/1/Bedianishvilli%20et%20al_2022_textiles%20Rabati.pdf",
+        "note": "Dates the Bedeni context and details the whorls, weights and evidence for fibres."
+      },
+      {
+        "title": "Georgian-Australian Investigations in Archaeology · Rabati settlement",
+        "url": "https://archaeorabati.org/en/excavation/rabati-settlement",
+        "note": "Describes the Bedeni settlement within Rabati’s Bronze Age sequence at Zveli."
+      }
+    ]
+  },
+  {
+    "id": "bedeni-kurgans",
+    "name": "Bedeni Plateau Kurgans",
+    "ka": "ბედენის პლატოს ყორღანები",
+    "region": "Kvemo Kartli",
+    "lat": 41.58,
+    "lon": 44.25,
+    "type": "Burial mound group",
+    "phases": [
+      {
+        "epoch": "bronze",
+        "date": "Early Kurgan period · late 3rd millennium BCE",
+        "text": "The plateau gave its name to the Bedeni phase of Bronze Age burial practices. One excavated mound covered a timber chamber inside a deep shaft. Pottery and metal objects lay inside.",
+        "ka": "პლატოს სახელიდან მოდის ბრინჯაოს ხანის დაკრძალვის წესის ერთ-ერთი ფაზის სახელწოდება — ბედენი. ერთ-ერთი გათხრილი ყორღანის ქვეშ, ღრმა ორმოში, ხის კამერა იყო მოწყობილი. კამერაში თიხის ჭურჭელი და ლითონის ნივთები აღმოჩნდა.",
+        "dateKa": "ადრეული ყორღანების პერიოდი · ძვ. წ. III ათასწლეულის ბოლო"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Georgian National Museum · Bedeni culture and Berikldeebi settlement",
+        "url": "https://museum.ge/files/G%20Gamyrelidze/PDF/Problems_of_Early_Metal_Age_Archaeology_of_Caucasus__%26_Anatolia.pdf#page=217",
+        "note": "Identifies the excavated plateau barrows as the name site of the later Early Kurgan phase."
+      },
+      {
+        "title": "Polish Archaeology in the Mediterranean · Eleonora Carminati on Bedeni kurgans",
+        "url": "https://bazhum.muzhp.pl/media/texts/polish-archaeology-in-the-mediterranean/2014-tom-23-numer-2/polish_archaeology_in_the_mediterranean-r2014-tom-23-n2-s161-186.pdf#page=15",
+        "note": "Describes the Bedeni site, its timber burial chamber, and associated grave goods."
+      }
+    ]
+  },
+  {
+    "id": "trialeti-kurgans",
+    "name": "Trialeti Kurgans",
+    "ka": "თრიალეთის ყორღანები",
+    "region": "Kvemo Kartli",
+    "lat": 41.6,
+    "lon": 44.09,
+    "type": "Burial mound group",
+    "phases": [
+      {
+        "epoch": "bronze",
+        "date": "Middle Bronze Age · first half of the 2nd millennium BCE",
+        "text": "Large burial mounds in the Trialeti region around Tsalka contained gold and silver vessels, ornaments and finely finished pottery. Objects deposited together show the range of materials worked by Bronze Age craftspeople.",
+        "ka": "თრიალეთში, წალკის მიდამოებში, დიდ გორასამარხებში ოქროსა და ვერცხლის ჭურჭელი, სამკაულები და დახვეწილი კერამიკა აღმოჩნდა. ერთ სამარხში ჩაყოლებული ნივთები აჩვენებს, რა მრავალფეროვან მასალას ამუშავებდნენ ბრინჯაოს ხანის ხელოსნები.",
+        "dateKa": "შუა ბრინჯაოს ხანა · ძვ. წ. II ათასწლეულის პირველი ნახევარი"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Georgian National Museum · Trialeti in the 15th and 14th centuries BC",
+        "url": "https://museum.ge/files/G%20Gamyrelidze/PDF/BP%26Archaeology_Gamkrelidze_G_small.pdf#page=313",
+        "note": "Reviews Tsalka excavations and the metal and ceramic finds from earlier Middle Bronze Age mound burials."
+      },
+      {
+        "title": "Georgian National Academy of Sciences · Trialeti culture",
+        "url": "https://georgianencyclopedia.ge/ka/form/17529",
+        "note": "Georgian-language entry identifies the principal Middle Bronze Age mound burials and their chronology."
+      }
+    ]
+  },
+  {
+    "id": "vani",
+    "name": "Vani",
+    "ka": "ვანი",
+    "region": "Imereti",
+    "lat": 42.09,
+    "lon": 42.5,
+    "type": "Settlement",
+    "phases": [
+      {
+        "epoch": "classical",
+        "date": "6th–1st centuries BCE",
+        "text": "Colchian goldwork and imported Greek objects from Vani's graves and settlement show how local elites drew on exchange networks across the Black Sea. Temples, altars and bronze figures from later centuries record the town's role as a religious centre.",
+        "ka": "ვანის სამარხებსა და ნამოსახლარზე აღმოჩენილი კოლხური ოქრომჭედლობის ნიმუშები და შემოტანილი ბერძნული ნივთები აჩვენებს, რომ ადგილობრივი ელიტა შავი ზღვის სხვადასხვა სანაპიროსთან გაცვლით კავშირებში მონაწილეობდა. მომდევნო საუკუნეების ტაძრები, საკურთხევლები და ბრინჯაოს ქანდაკებები ქალაქის, როგორც რელიგიური ცენტრის, როლზე მეტყველებს.",
+        "dateKa": "ძვ. წ. VI–I სს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre · Vani",
+        "url": "https://whc.unesco.org/en/tentativelists/5235/",
+        "note": "The nomination describes Hellenistic phases, temple remains and local goldwork."
+      },
+      {
+        "title": "Georgia Travel · Vani Archaeological Museum",
+        "url": "https://georgia.travel/vani-archaeological-museum",
+        "note": "The collection includes gold grave goods and Hellenistic bronze finds from Vani."
+      }
+    ],
+    "agency": 10291
+  },
+  {
+    "id": "uplistsikhe",
+    "name": "Uplistsikhe",
+    "ka": "უფლისციხე",
+    "region": "Shida Kartli",
+    "lat": 41.97,
+    "lon": 44.21,
+    "type": "Rock-cut town",
+    "phases": [
+      {
+        "epoch": "classical",
+        "date": "Hellenistic period",
+        "text": "Uplistsikhe was a religious and political centre of Kartli in the Hellenistic period. Halls and paths were cut into the cliff above the Mtkvari. One surviving hall has a ribbed ceiling and columns carved from the rock.",
+        "ka": "ელინისტურ ხანაში უფლისციხე ქართლის რელიგიური და პოლიტიკური ცენტრი იყო. მტკვრის თავზე აღმართულ კლდეში დარბაზები და გასასვლელები გამოკვეთეს. ერთ-ერთ შემორჩენილ დარბაზს წიბოებიანი ჭერი და კლდეშივე გამოკვეთილი სვეტები აქვს.",
+        "dateKa": "ელინისტური ხანა"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre · Uplistsikhe Cave Town",
+        "url": "https://whc.unesco.org/en/tentativelists/5234/",
+        "note": "The nomination places the rock-cut town in the Hellenistic period and describes its carved halls."
+      },
+      {
+        "title": "Georgia Travel · Uplistsikhe Cave Town",
+        "url": "https://georgia.travel/uplistsikhe-cave-town",
+        "note": "Describes the ancient centre, its sandstone galleries and its rock-cut interiors."
+      }
+    ],
+    "agency": 17323
+  },
+  {
+    "id": "nokalakevi",
+    "name": "Nokalakevi",
+    "ka": "ნოქალაქევი",
+    "region": "Samegrelo-Zemo Svaneti",
+    "lat": 42.36,
+    "lon": 42.19,
+    "type": "Fortified settlement",
+    "phases": [
+      {
+        "epoch": "iron",
+        "date": "8th–7th centuries BCE",
+        "text": "Excavators found two-headed clay animal figurines on the lower terrace. The objects document activity centuries before the construction of the walls that dominate the site today.",
+        "ka": "არქეოლოგებმა ქვედა ტერასაზე ცხოველების ორთავიანი თიხის ფიგურები აღმოაჩინეს. ნივთები მოწმობს, რომ ამ ადგილს დღეს ხილული გალავნის აშენებამდე რამდენიმე საუკუნით ადრე იყენებდნენ.",
+        "dateKa": "ძვ. წ. VIII–VII სს."
+      },
+      {
+        "epoch": "classical",
+        "date": "4th–5th centuries CE",
+        "text": "The earliest phases of the stone defences date to late antiquity. Their layout gives a view of how the rulers of Lazica fortified the terraces above the Tekhuri.",
+        "ka": "ქვის თავდაცვითი ნაგებობების ადრეული ფაზები გვიან ანტიკურ ხანას ეკუთვნის. მათი განლაგება აჩვენებს, როგორ გაამაგრეს ეგრისის მმართველებმა ტეხურის თავზე მდებარე ტერასები.",
+        "dateKa": "ახ. წ. IV–V სს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "University of Winchester · Anglo-Georgian Expedition to Nokalakevi",
+        "url": "https://winchester.ac.uk/research/Our-impactful-research/Research-in-Humanities-and-Social-Sciences/Research-projects/Anglo-Georgian-Expedition-to-Nokalakevi-Georgia/",
+        "note": "Records two-headed Iron Age figurines and several building phases in the walls."
+      },
+      {
+        "title": "University of Georgia, Archaeology · Topography of Nokalakevi",
+        "url": "https://arch.ug.edu.ge/index.php/arch/article/download/18/15/77#page=16",
+        "note": "The survey illustrates Iron Age figurines dated to the eighth and seventh centuries BCE."
+      },
+      {
+        "title": "Georgian National Museum, Iberia–Colchis · Forty Seasons of Excavation",
+        "url": "https://cris.winchester.ac.uk/ws/files/339122/10651065_Everill_FortySeasonsExcavation_extractedarticle.pdf#page=5",
+        "note": "The excavation report dates the earliest two defensive walls to the fourth century and the turn of the fifth century CE."
+      }
+    ],
+    "agency": 5153
+  },
+  {
+    "id": "samtavro",
+    "name": "Samtavro Cemetery",
+    "ka": "სამთავროს სამაროვანი",
+    "region": "Mtskheta-Mtianeti",
+    "lat": 41.85,
+    "lon": 44.72,
+    "type": "Cemetery",
+    "phases": [
+      {
+        "epoch": "iron",
+        "date": "8th–7th centuries BCE",
+        "text": "One Iron Age grave at Samtavro contained glazed pottery, bronze pins, beads and an iron knife. Comparing objects found together across several graves helps archaeologists date changes in pottery styles and the use of metals.",
+        "ka": "სამთავროს რკინის ხანის ერთ-ერთ სამარხში მოჭიქული კერამიკა, ბრინჯაოს საკინძები, მძივები და რკინის დანა აღმოჩნდა. სხვადასხვა სამარხში ერთად ჩაყოლებული ნივთების შედარება არქეოლოგებს კერამიკის ფორმებისა და ლითონების გამოყენებაში მომხდარი ცვლილებების დათარიღებაში ეხმარება.",
+        "dateKa": "ძვ. წ. VIII–VII სს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Ca’ Foscari University of Venice · Samtavro chronology",
+        "url": "https://iris.unive.it/retrieve/8b99d5ed-d401-4693-957d-9cea345689e7/982871-1195589.pdf#page=66",
+        "note": "Analyses the sequence of Iron Age graves and changes in iron objects."
+      },
+      {
+        "title": "Georgian National Museum, Moambe · One Group of Vessels from the Treli Burial Ground",
+        "url": "https://gnm-moambe.ge/en/one-group-of-vessels-from-the-treli-burial-ground-11th-6th-centuries-bc/",
+        "note": "Describes glazed pottery, bronze pins, beads and an iron knife found together in a dated Samtavro grave."
+      }
+    ],
+    "agency": 18581
+  },
+  {
+    "id": "armaztsikhe",
+    "name": "Armaztsikhe-Bagineti",
+    "ka": "არმაზციხე-ბაგინეთი",
+    "region": "Mtskheta-Mtianeti",
+    "lat": 41.84,
+    "lon": 44.72,
+    "type": "Citadel",
+    "phases": [
+      {
+        "epoch": "classical",
+        "date": "4th–3rd centuries BCE",
+        "text": "Excavations at this citadel above Mtskheta exposed towered walls with courses of dressed stone and mud brick. The walls document how the early capital of Kartli defended the high ground on the right bank of the Mtkvari.",
+        "ka": "მცხეთის თავზე მდებარე ციტადელის გათხრებისას თლილი ქვითა და ალიზით ნაგები კოშკებიანი გალავანი გამოვლინდა. კედლები აჩვენებს, როგორ იყო გამაგრებული ქართლის ადრეული დედაქალაქის სიმაღლე მტკვრის მარჯვენა ნაპირზე.",
+        "dateKa": "ძვ. წ. IV–III სს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "ICOMOS · Evaluation of the Historical Monuments of Mtskheta",
+        "url": "https://whc.unesco.org/document/154073#page=2",
+        "note": "Dates the citadel walls and describes their masonry and towers."
+      },
+      {
+        "title": "Georgia Travel · არმაზციხე (ბაგინეთი)",
+        "url": "https://georgia.travel/ka/არმაზციხე",
+        "note": "Describes the fortress on Bagineti and dates the lowest archaeological layer."
+      }
+    ],
+    "agency": 6581
+  },
+  {
+    "id": "dzalisi",
+    "name": "Dzalisi",
+    "ka": "ძალისი",
+    "region": "Mtskheta-Mtianeti",
+    "lat": 41.96,
+    "lon": 44.62,
+    "type": "Settlement",
+    "phases": [
+      {
+        "epoch": "classical",
+        "date": "1st–3rd centuries CE",
+        "text": "An excavated hall preserved a second-century floor mosaic depicting Dionysus and Ariadne. Together with the site's bathing complex, it shows how households in ancient Kartli adopted forms of decoration and building familiar across the Roman world.",
+        "ka": "გათხრილ დარბაზში შემორჩა II საუკუნის იატაკის მოზაიკა დიონისესა და არიადნეს გამოსახულებით. მოზაიკა და ნაქალაქარის აბანოები აჩვენებს, როგორ ითვისებდნენ ძველ ქართლში რომაულ სამყაროში გავრცელებულ დეკორსა და მშენებლობის ხერხებს.",
+        "dateKa": "ახ. წ. I–III სს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Georgia Travel · Dzalisi Archaeological Site",
+        "url": "https://georgia.travel/dzalisi-archaeological-site",
+        "note": "Dates the main occupation and describes the mosaic and baths."
+      },
+      {
+        "title": "Georgian Encyclopedia · მოზაიკა",
+        "url": "https://georgianencyclopedia.ge/ka/form/31899",
+        "note": "Identifies the Dzalisi floor mosaic as a second-century find."
+      }
+    ],
+    "agency": 6909
+  },
+  {
+    "id": "gonio",
+    "name": "Gonio-Apsaros",
+    "ka": "გონიო-აფსაროსი",
+    "region": "Adjara",
+    "lat": 41.57,
+    "lon": 41.57,
+    "type": "Fort",
+    "phases": [
+      {
+        "epoch": "classical",
+        "date": "1st–3rd centuries CE",
+        "text": "Excavations inside the Roman fort uncovered buildings used by the garrison, including a bathhouse. Archaeologists use those remains and the defensive walls to reconstruct how the fort was laid out on the eastern Black Sea coast.",
+        "ka": "რომაული ციხის შიგნით გათხრებისას გამოვლინდა გარნიზონის ნაგებობები, მათ შორის აბანო. ამ ნაშთებისა და გალავნის მიხედვით არქეოლოგები აღადგენენ შავი ზღვის აღმოსავლეთ სანაპიროზე მდებარე ციხის გეგმას.",
+        "dateKa": "ახ. წ. I–III სს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "University of Warsaw, Krukowski Centre · Gonio-Apsaros",
+        "url": "https://www.krukowski-center.uw.edu.pl/research/gonio-apsaros",
+        "note": "Describes the Polish-Georgian excavation of buildings inside the Roman fort."
+      },
+      {
+        "title": "Visit Batumi · გონიო-აფსაროსის ციხესიმაგრე",
+        "url": "https://visitbatumi.com/ka/c-ixesimagreebi-468/გონიო-აფსაროსის-ციხესიმაგრე",
+        "note": "Describes the fort's role on the eastern Roman frontier in the first through third centuries CE."
+      }
+    ],
+    "agency": 11761
+  },
+  {
+    "id": "petra-tsikhisdziri",
+    "name": "Petra-Tsikhisdziri",
+    "ka": "პეტრა-ციხისძირი",
+    "region": "Adjara",
+    "lat": 41.77,
+    "lon": 41.75,
+    "type": "Fortified settlement",
+    "phases": [
+      {
+        "epoch": "medieval",
+        "date": "6th century CE",
+        "text": "Most scholars identify the fortress at Tsikhisdziri with the Byzantine stronghold of Petra. The foundations of a basilica and an adjacent bathhouse survive inside the citadel.",
+        "ka": "მკვლევართა უმეტესობა ციხისძირის სიმაგრეს ბიზანტიურ ციხე-ქალაქ პეტრასთან აიგივებს. ციტადელის შიგნით შემორჩენილია ბაზილიკისა და მის გვერდით მდებარე აბანოს საძირკვლები.",
+        "dateKa": "ახ. წ. VI ს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Byzantine Studies in Georgia · Petra-Tsikhisdziri",
+        "url": "https://byzantinology.ge/byz5abstr.pdf#page=103",
+        "note": "The conference abstract discusses the identification and describes the sixth-century gate, basilica and neighbouring bathhouse."
+      },
+      {
+        "title": "Georgia Travel · Petra Fortress",
+        "url": "https://georgia.travel/petra-fortress",
+        "note": "Places the Byzantine stronghold on the coast and lists its excavated structures."
+      }
+    ],
+    "agency": 11756
+  },
+  {
+    "id": "pichvnari",
+    "name": "Pichvnari",
+    "ka": "ფიჭვნარი",
+    "region": "Adjara",
+    "lat": 41.89,
+    "lon": 41.78,
+    "type": "Settlement and cemetery",
+    "phases": [
+      {
+        "epoch": "classical",
+        "date": "5th century BCE",
+        "text": "Excavations around coastal Pichvnari uncovered burial grounds conventionally described as Colchian and Greek. Local vessels and imported pottery found in burial contexts let researchers compare funerary practice and trace Black Sea trade.",
+        "ka": "ზღვისპირა ფიჭვნარში გათხრებით გამოვლინდა სამაროვნები, რომლებსაც პირობითად კოლხურსა და ბერძნულს უწოდებენ. სამარხებში ნაპოვნი ადგილობრივი ჭურჭელი და შემოტანილი კერამიკა მკვლევრებს დაკრძალვის წესების შედარებისა და შავი ზღვის სავაჭრო კავშირების შესწავლის საშუალებას აძლევს.",
+        "dateKa": "ძვ. წ. V ს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Aarhus University Press · A Kolchian and Greek Settlement",
+        "url": "https://antikmuseet.au.dk/fileadmin/www.antikmuseet.au.dk/Pontosfiler/BSS_8/BSS8_06_vickers.pdf#page=1",
+        "note": "Maps the burial grounds and describes their chronology and finds."
+      },
+      {
+        "title": "Caucasus Journal of Social Sciences · Attic Painted Vases from Colchian Cemetery in Pichvnari",
+        "url": "https://cjss.ug.edu.ge/index.php/cjss/article/view/143",
+        "note": "Identifies imported Attic painted pottery in the Colchian cemetery, contemporary with the Greek burial ground."
+      },
+      {
+        "title": "Batumi Archaeological Museum · Ajara catalogue",
+        "url": "https://ajaramuseums.ge/public/assets/uploads/adjara.pdf#page=22",
+        "note": "Catalogues a fifth-century BCE Colchian cup from the Pichvnari settlement."
+      }
+    ],
+    "agency": 15681
+  },
+  {
+    "id": "sairkhe",
+    "name": "Sairkhe",
+    "ka": "საირხე",
+    "region": "Imereti",
+    "lat": 42.32,
+    "lon": 43.41,
+    "type": "Settlement and cemetery",
+    "phases": [
+      {
+        "epoch": "classical",
+        "date": "5th–4th centuries BCE",
+        "text": "Rich graves near Sairkhe contained glass vessels and gold ornaments with motifs associated with Achaemenid Persia. The grave goods show how elites in the Colchian interior took part in exchanges across the Caucasus.",
+        "ka": "საირხის მახლობლად მდიდრულ სამარხებში აღმოჩნდა მინის ჭურჭელი და ოქროს სამკაულები აქემენიანურ სპარსეთთან დაკავშირებული გამოსახულებებით. ეს ნივთები აჩვენებს, რომ კოლხეთის შიდა მხარის ელიტა კავკასიის გაცვლით კავშირებში მონაწილეობდა.",
+        "dateKa": "ძვ. წ. V–IV სს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Iranica Antiqua · Ancient Persia and the Caucasus",
+        "url": "https://www.antike-am-koenigsplatz.mwn.de/wp-content/uploads/2025/08/2006_Knauss_Ancient_Persia_and_the_Caucasus_Iranica_Antiqua.pdf#page=14",
+        "note": "Dates the graves and records glass and gold with Achaemenid imagery."
+      },
+      {
+        "title": "Encyclopaedia Iranica · Iranian Elements in Georgian Art and Archaeology",
+        "url": "https://www.iranicaonline.org/articles/georgia-iii-art-and-archaeology-/",
+        "note": "Discusses Achaemenid objects recovered from elite burials at Sairkhe and Vani."
+      }
+    ],
+    "agency": 24359
+  },
+  {
+    "id": "grakliani",
+    "name": "Grakliani Hill",
+    "ka": "გრაკლიანის გორა",
+    "region": "Shida Kartli",
+    "lat": 42.0,
+    "lon": 44.41,
+    "type": "Settlement and cemetery",
+    "phases": [
+      {
+        "epoch": "iron",
+        "date": "Early 1st millennium BCE",
+        "text": "Excavations at Grakliani revealed groups of signs on clay installations in buildings interpreted as sanctuaries. Proposed dates for the finds include the tenth and seventh centuries BCE. Their interpretation as early writing is still under study.",
+        "ka": "გრაკლიანზე გათხრებისას საკულტოდ მიჩნეულ ნაგებობებში თიხის კონსტრუქციებზე დატანილი ნიშნების ჯგუფები გამოვლინდა. აღმოჩენების შემოთავაზებულ თარიღებს შორისაა ძვ. წ. X და VII საუკუნეები. ამ ნიშნების ადრეულ დამწერლობად მიჩნევის საკითხი კვლავ კვლევის საგანია.",
+        "dateKa": "ძვ. წ. I ათასწლეულის დასაწყისი"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Tbilisi State University · ეტიუდი გრაკლიანი გორიდან",
+        "url": "https://dspace.tsu.ge/items/6fafe3d5-f5ec-40e4-ade7-20db7377540f",
+        "note": "An excavation researcher discusses the signs known as inscription B, assigned to the tenth century BCE."
+      },
+      {
+        "title": "Online Archaeology 8 · Grakliani Hill inscription",
+        "url": "https://dspace.nplg.gov.ge/bitstream/1234/447319/1/Onlaine_Arqeologia_2015_N8.pdf#page=193",
+        "note": "Reports marks on an altar pedestal and proposes a seventh-century BCE date."
+      },
+      {
+        "title": "Kaspi Municipality · გრაკლიანის გორა",
+        "url": "https://www.kaspi.gov.ge/graklianis-gora",
+        "note": "Locates the settlement and cemetery near Igoeti and Samtavisi and describes the inscribed altar pedestal."
+      }
+    ],
+    "agency": 15957
+  },
+  {
+    "id": "treli",
+    "name": "Treli Cemetery",
+    "ka": "თრელის სამაროვანი",
+    "region": "Tbilisi",
+    "lat": 41.77,
+    "lon": 44.77,
+    "type": "Cemetery",
+    "phases": [
+      {
+        "epoch": "iron",
+        "date": "8th–7th centuries BCE",
+        "text": "A grave in Tbilisi's Dighomi valley contained a glazed clay drinking vessel with a hollow foot and a small glazed pitcher. Related vessels at Samtavro let researchers compare pottery forms, glazing and burial customs in the two communities.",
+        "ka": "თბილისში, დიღმის ხეობაში მდებარე ერთ-ერთ სამარხში მოჭიქული თიხის სასმისი ღრუ ქუსლითა და პატარა მოჭიქული დოქი აღმოჩნდა. სამთავროში ნაპოვნი მსგავსი ჭურჭელი მკვლევრებს ორი თემის კერამიკის ფორმების, მოჭიქვის ხერხებისა და დაკრძალვის წესების შედარების საშუალებას აძლევს.",
+        "dateKa": "ძვ. წ. VIII–VII სს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Georgian National Museum, Moambe · One Group of Vessels from the Treli Burial Ground",
+        "url": "https://gnm-moambe.ge/en/one-group-of-vessels-from-the-treli-burial-ground-11th-6th-centuries-bc/",
+        "note": "Catalogues dated grave pottery, including the glazed vessel, and compares it with Samtavro."
+      },
+      {
+        "title": "Georgian Encyclopedia · თრელის სამაროვანი",
+        "url": "https://georgianencyclopedia.ge/ka/form/17526",
+        "note": "Locates the cemetery in Dighomi and describes its Iron Age phases and pottery."
+      }
+    ]
+  },
+  {
+    "id": "vardzia",
+    "name": "Vardzia",
+    "ka": "ვარძია",
+    "region": "Samtskhe-Javakheti",
+    "lat": 41.38,
+    "lon": 43.28,
+    "type": "Rock-cut monastery",
+    "phases": [
+      {
+        "epoch": "medieval",
+        "date": "Late 12th–early 13th centuries",
+        "text": "Cells, stairways and churches form a multilevel monastery cut into the cliff above the Mtkvari. Its church paintings, including the portraits of Giorgi III and Tamar, preserve a record of royal patronage and the art of the Georgian court.",
+        "ka": "მტკვრის თავზე კლდეში გამოკვეთილი სენაკები, კიბეები და ეკლესიები მრავალსართულიან მონასტერს ქმნის. ტაძრის მხატვრობა, მათ შორის გიორგი III-ისა და თამარის პორტრეტები, სამეფო მფარველობასა და ქართული სამეფო კარის ხელოვნებაზე მოგვითხრობს.",
+        "dateKa": "XII საუკუნის ბოლო – XIII საუკუნის დასაწყისი"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Georgia Travel · Vardzia",
+        "url": "https://georgia.travel/vardzia",
+        "note": "Dates the main building phase to the twelfth century and describes the murals."
+      },
+      {
+        "title": "UNESCO World Heritage Centre · Vardzia-Khertvisi",
+        "url": "https://whc.unesco.org/en/tentativelists/5236/",
+        "note": "The tentative-list submission records the rock-cut complex and murals with royal portraits."
+      },
+      {
+        "title": "Georgian Encyclopedia · Vardzia Historical–Architectural Museum-Reserve",
+        "url": "https://georgianencyclopedia.ge/index.php/en/form_eng/779",
+        "note": "Dates the main construction and identifies portraits of Giorgi III and Tamar in the Dormition Church."
+      }
+    ],
+    "agency": 8259
+  },
+  {
+    "id": "gelati",
+    "name": "Gelati Monastery",
+    "ka": "გელათის მონასტერი",
+    "region": "Imereti",
+    "lat": 42.29,
+    "lon": 42.77,
+    "type": "Monastery",
+    "phases": [
+      {
+        "epoch": "medieval",
+        "date": "12th–13th centuries",
+        "text": "Gelati was founded in 1106 and its main church retains a gold-ground mosaic of the Virgin and Child with archangels. The academy building and the church decoration show how royal patronage supported both study and worship.",
+        "ka": "გელათი 1106 წელს დაარსდა. მთავარ ტაძარში შემორჩენილია ოქროსფონიანი მოზაიკა, რომელზეც ღვთისმშობელი ყრმითა და მთავარანგელოზებითაა გამოსახული. აკადემიის შენობა და ტაძრის მოხატულობა აჩვენებს, რომ სამეფო კარი განათლებასაც მფარველობდა და ღვთისმსახურებასაც.",
+        "dateKa": "XII–XIII სს."
+      }
+    ],
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre · Gelati Monastery",
+        "url": "https://whc.unesco.org/en/list/710/",
+        "note": "Gives the founding date and records the mosaic and academy."
+      },
+      {
+        "title": "Georgian Encyclopedia · Gelati Monastery",
+        "url": "https://georgianencyclopedia.ge/en/form_eng/604",
+        "note": "Describes the surviving academy building and the sanctuary mosaic."
+      }
+    ]
+  },
+  {
+    "id": "gremi",
+    "name": "Gremi",
+    "ka": "გრემი",
+    "region": "Kakheti",
+    "lat": 42.0,
+    "lon": 45.66,
+    "type": "Fortified town",
+    "phases": [
+      {
+        "epoch": "medieval",
+        "date": "15th–early 17th centuries",
+        "text": "Excavations in the former capital of Kakheti uncovered a market quarter with rows of stone shops and a caravanserai. The market, the hilltop church and the royal tower preserve different parts of the town's commercial and court life.",
+        "ka": "კახეთის ყოფილ დედაქალაქში გათხრებმა გამოავლინა სავაჭრო უბანი, სადაც ქვის დუქნები რიგებად იყო განლაგებული და ქარვასლაც იდგა. ბაზარი, ბორცვზე აღმართული ეკლესია და სამეფო კოშკი ქალაქის ვაჭრობისა და სამეფო კარის ცხოვრების კვალს ინახავს.",
+        "dateKa": "XV საუკუნიდან XVII საუკუნის დასაწყისამდე"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Tbilisi State University, Spekali · Gremi Historical Landscape",
+        "url": "https://www.spekali.tsu.ge/index.php/en/article/viewArticle/15/271",
+        "note": "Describes the fifteenth-century capital, the Archangels Church, the market and the caravanserai."
+      },
+      {
+        "title": "Georgian Encyclopedia · გრემი",
+        "url": "https://georgianencyclopedia.ge/ka/form/2272",
+        "note": "Details the excavated market quarter, the shops and caravanserai."
+      }
+    ],
+    "agency": 12471
+  },
+  {
+    "id": "david-gareji",
+    "name": "David Gareji Lavra",
+    "ka": "დავითგარეჯის ლავრა",
+    "region": "Kakheti",
+    "lat": 41.45,
+    "lon": 45.38,
+    "type": "Rock-cut monastery",
+    "phases": [
+      {
+        "epoch": "medieval",
+        "date": "6th century onward",
+        "text": "The Lavra began as a sixth-century hermitage in a natural cave, according to the monastic tradition. The rock-cut cells and churches that followed show how a small retreat became the centre of a larger group of monasteries.",
+        "ka": "სამონასტრო ტრადიციის მიხედვით, ლავრა VI საუკუნეში ბუნებრივ გამოქვაბულში მოწყობილი განდეგილის სავანიდან აღმოცენდა. მოგვიანებით კლდეში გამოკვეთილი სენაკები და ეკლესიები აჩვენებს, როგორ გადაიქცა მცირე სავანე უფრო დიდი სამონასტრო კომპლექსის ცენტრად.",
+        "dateKa": "VI საუკუნიდან"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre · David Gareji Monasteries and Hermitage",
+        "url": "https://whc.unesco.org/en/tentativelists/5224/",
+        "note": "Describes the sixth-century monastic origins and later rock-cut complexes."
+      },
+      {
+        "title": "Georgian Encyclopedia · David Gareji",
+        "url": "https://georgianencyclopedia.ge/index.php/en/form_eng/641",
+        "note": "Identifies the cave that became the Lavra and describes the expansion into cells and churches."
+      }
+    ]
+  },
+  {
+    "id": "chazhashi",
+    "name": "Chazhashi",
+    "ka": "ჩაჟაში",
+    "region": "Samegrelo-Zemo Svaneti",
+    "lat": 42.92,
+    "lon": 43.01,
+    "type": "Fortified village",
+    "phases": [
+      {
+        "epoch": "medieval",
+        "date": "Medieval period",
+        "text": "At Chazhashi, square stone towers survive alongside traditional houses in the upper Enguri valley. Their proximity preserves evidence of how Svan households built domestic space and defence into the same village plan.",
+        "ka": "ენგურის ზემო ხეობაში მდებარე ჩაჟაშში, ტრადიციული სახლების გვერდით, ოთხკუთხა ქვის კოშკებია შემორჩენილი. მათი განლაგება აჩვენებს, როგორ უთავსებდნენ სვანები სოფლის საცხოვრებელ სივრცეს თავდაცვით ნაგებობებს.",
+        "dateKa": "შუა საუკუნეები"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UNESCO World Heritage Centre · Upper Svaneti",
+        "url": "https://whc.unesco.org/en/list/709/",
+        "note": "Identifies Chazhashi as a preserved medieval village with residential and defensive architecture."
+      },
+      {
+        "title": "Georgia Travel · Chazhashi",
+        "url": "https://georgia.travel/villages/chazhashi",
+        "note": "Locates the village in Ushguli and describes its towers and medieval buildings."
+      }
+    ]
+  }
+]

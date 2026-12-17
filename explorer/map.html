@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Georgian Archaeological Universe</title>
+<style>
+body{margin:0;font:14px system-ui;color:var(--foreground,#243845)}
+main{background:#091e29;color:#f5efdd;padding:16px;border-radius:var(--radius,12px);overflow:hidden}
+h1{font:normal clamp(23px,4vw,36px) Georgia;margin:0 0 12px}
+section,header,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+select,button,input{font:inherit;background:#153443;color:white;border:1px solid #46616b;border-radius:6px;padding:8px;min-width:0;max-width:100%}
+input{flex:1 1 150px}#nearby{margin-bottom:10px}#nearby[hidden]{display:none}#stage[hidden]{display:none}#info{overflow-wrap:anywhere}button{cursor:pointer}button[aria-pressed=true]{background:#ffd082;color:#192e35}
+#stage{height:clamp(280px,54vw,650px);position:relative;margin:12px -16px;background:#071721;overflow:hidden}
+canvas{position:absolute;inset:0}#info{font-size:13px;color:#c5d5da;line-height:1.55}
+strong{color:#ffd082}a{color:#8fe0dc}footer{margin-top:10px;font-size:12px;color:#b1c8cc}#pick{flex:1}
+#legend{margin-top:10px;font-size:13px}#legend span{color:#69d9d4}
+EXHIBIT_STYLE
+</style>
+<main>
+<div class="masthead"><h1>Georgian Archaeological Universe</h1><a id="open-atlas" href="index.html">Open bilingual atlas ↗</a></div>
+<nav id="view-tabs" aria-label="Explorer view"><button id="artefact-mode" type="button" aria-pressed="true">Artefacts</button><button id="registry-mode" type="button" aria-pressed="false">Site registry</button></nav>
+<section id="objects" aria-label="Select an artefact"></section>
+<div id="experience">
+<div id="map-panel">
+<div id="registry-filters" hidden>
+<header><input id="query" type="search" aria-label="Search records" placeholder="Site, region or ID"><select id="epoch" aria-label="Period"></select>
+<select id="quality" aria-label="Location status"><option value="">All locations</option><option value="yes">Uncertain only</option><option value="no">Unflagged only</option></select></header>
+<section id="legend"><b id="total" aria-live="polite"></b><strong>● Unflagged</strong><span>○ Uncertain</span><button id="tilt" aria-pressed="false">3D density</button><button id="reset">Reset</button></section>
+</div>
+<div id="stage" role="region" aria-label="Archaeology map of Georgia"></div>
+<p id="map-caption">Pins mark excavation sites. The map uses site-level precision.</p>
+<div id="registry-detail" hidden>
+<section><select id="pick" aria-label="Matching registry records"></select><a target="_blank" rel="noopener noreferrer" id="source">Open registry ↗</a></section>
+<label id="nearby" hidden>Records sharing this point <select id="peers"></select></label>
+<p id="info" aria-live="polite"></p>
+</div>
+</div>
+<aside id="exhibit" aria-label="Selected artefact">
+<button id="object-photo" type="button" aria-label="Enlarge photograph"><img id="photo"></button>
+<div class="card-inner">
+<div class="kicker" id="object-period"></div>
+<h2 id="object-title" aria-live="polite"></h2>
+<div class="kicker" id="object-id"></div>
+<p id="object-context"></p>
+<section><button id="findsite" type="button">Find on map</button><a id="overview" href="#stage">All find sites</a></section>
+<p><a id="object-source" target="_blank" rel="noopener noreferrer"></a></p>
+<div class="credit"><a id="photo-credit" target="_blank" rel="noopener noreferrer"></a> · <a id="photo-license" target="_blank" rel="noopener noreferrer">Licence</a></div>
+</div>
+</aside>
+</div>
+<footer>Georgia heritage registry · Rounded locations · Terrain: Mapzen contributors · Natural Earth · deck.gl</footer>
+<dialog id="photo-dialog" aria-label="Artefact photograph"><form method="dialog"><button>Close photo</button></form><img id="full-photo"></dialog>
+</main>
+<script>DECK_JS</script>
+<script>
+const $=id=>document.getElementById(id), rows=REGISTRY_DATA, image='data:image/webp;base64,RELIEF_DATA';
+const epochs={'':'All periods',paleo:'Palaeolithic / Mesolithic',neo:'Neolithic / Chalcolithic',bronze:'Bronze Age',iron:'Iron Age',classical:'Classical',medieval:'Medieval',modern:'Modern',unknown:'Unclassified'};
+for(const [id,title] of Object.entries(epochs))$('epoch').add(new Option(title,id));
+const latitude=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/256)))*180/Math.PI;
+const stage=$('stage'), position=r=>[r.lon,r.lat];
+let data,view,raised=false,selected;
+const artefacts = ARTEFACT_DATA;
+let artefactMode = true;
+let activeArtefact = artefacts[0];
+function home(){
+ const density = !artefactMode && raised;
+ return {longitude:43.36,latitude:42.28,zoom:Math.log2(Math.min(stage.clientWidth/(density?9.5:7.7),stage.clientHeight/4.2)*360/512),pitch:density?43:0,bearing:0};
+}
+function detail(r){
+ selected=r;
+ const peers=r?data.filter(a=>a.lon===r.lon && a.lat===r.lat):[];
+ $('nearby').hidden=peers.length<2;
+ $('peers').replaceChildren(...peers.map(a=>new Option(a.name+' #'+a.id,a.id,false,a.id===r.id)));
+ $('peers').onchange=()=>{detail(peers.find(a=>a.id===$('peers').value));draw()};
+ $('source').hidden=!r;
+ $('pick').value=r?.id||'';
+ $('info').textContent=r?[r.ka,r.region,r.type,r.epochs.map(k=>epochs[k]).join(' / '),r.precise?'Location unflagged':'Location uncertain',r.date,r.period,peers.length>1?peers.length+' matching records share this rounded point. They may describe different sites.':''].filter(Boolean).join(' · '):data.length?'Choose a point or a registry record. Several records may share a rounded location.':'No matches. Reset or change your filters.';
+ if(!r)$('source').removeAttribute('href');
+ if(r)$('source').href='https://memkvidreoba.gov.ge/immovable-monument/'+encodeURIComponent(r.id);
+}
+function layers(){
+ const points={data,getPosition:position,pickable:true,onClick:({object})=>{if(object){detail(object);draw()}},getRadius:1800,radiusMinPixels:3,radiusMaxPixels:8};
+ const relief = new deck.BitmapLayer({id:'terrain',image,bounds:[36.5625,latitude(99),50.625,latitude(91)],_imageCoordinateSystem:deck.COORDINATE_SYSTEM.CARTESIAN});
+ if (artefactMode) return [relief, ...artefactLayers()];
+ return [relief,
+ raised?new deck.HexagonLayer({id:'density',data,getPosition:position,radius:7000,extruded:true,elevationRange:[0,42000],colorRange:[[47,126,133],[69,179,174],[155,206,171],[251,203,119],[255,146,77],[250,91,59]],pickable:true}):
+ new deck.ScatterplotLayer({...points,id:'sites',stroked:true,lineWidthMinPixels:1.2,getLineColor:r=>r.precise?[255,210,120,195]:[99,239,239,220],getFillColor:r=>r.precise?[255,183,83,175]:[9,35,48,125]}),
+ selected&&new deck.ScatterplotLayer({id:'selected',data:[selected],getPosition:position,getRadius:10,radiusUnits:'pixels',stroked:true,filled:false,getLineColor:[255,255,255],lineWidthMinPixels:2})]
+}
+function draw(){view?.setProps({layers:layers()})}
+function filter(){
+ const q=$('query').value.toLowerCase().trim(),k=$('epoch').value,u=$('quality').value;
+ data=rows.filter(r=>(!k||r.epochs.includes(k))&&(!u||r.precise===(u==='no'))&&(!q||(/^#?\d+$/.test(q)?r.id===q.replace('#',''):[r.ka,r.name,r.locality,r.place,r.region,r.regionKa,r.type].join(' ').toLowerCase().includes(q))));
+ $('total').textContent=data.length.toLocaleString('en')+' records';
+ $('pick').replaceChildren(new Option('Browse matching records',''),...data.map(r=>new Option(r.name+' · '+r.locality+' #'+r.id,r.id)));
+ detail(data.length===1?data[0]:null);view?.setProps({initialViewState:home()});draw();
+}
+$('pick').onchange=()=>{detail(data.find(r=>r.id===$('pick').value));draw()};
+for(const id of ['query','epoch','quality'])$(id).oninput=filter;
+function mode(next){
+ raised=next;$('tilt').setAttribute('aria-pressed',String(raised));
+ $('legend').querySelector('strong').textContent=raised?'Height = record count':'● Unflagged';
+ $('legend').querySelector('span').textContent=raised?'7 km hex radius':'○ Uncertain';
+ view?.setProps({initialViewState:home()});draw()
+}
+$('tilt').onclick=()=>mode(!raised);
+$('reset').onclick=()=>{for(const id of ['query','epoch','quality'])$(id).value='';filter();mode(false)};
+filter();
+if(!document.createElement('canvas').getContext('webgl2')){
+ stage.hidden=true;
+ $('tilt').disabled=true;
+ $('tilt').textContent='Map needs WebGL 2';
+}else{
+view=new deck.Deck({parent:stage,initialViewState:home(),controller:true,layers:layers(),getTooltip:({object})=>object?(artefactMode?object.title+' · '+object.site:raised?String(object.count??object.elevationValue)+' records':object.name+' · '+object.region):null});
+}
+EXHIBIT_JS
+</script></html>
