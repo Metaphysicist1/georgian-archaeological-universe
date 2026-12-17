@@ -385,3 +385,552 @@ function createSky(host, canvas, labels, tip, choose, T, title, colors) {
     orbitPosition: (r) => star(r, r.epochs[0], true, 0, 0),
   };
 }
+
+// A find and its attribution must change together, even on image load failure.
+function showFinds(container, items, T) {
+  container.innerHTML = `<img alt=""><span aria-live="polite"></span><div></div><button type="button" class="nextFind"></button>`;
+  const image = container.querySelector("img");
+  const caption = container.querySelector("span");
+  const credit = container.querySelector("div");
+  const next = container.querySelector("button");
+  let index = 0;
+  function show() {
+    const photo = items[index];
+    image.hidden = false;
+    image.alt = caption.textContent = photo.caption;
+    image.onerror = () => {
+      image.hidden = true;
+      caption.textContent = photo.caption + " · " + T("Photo unavailable", "ფოტო მიუწვდომელია");
+    };
+    image.src = photo.src;
+    credit.replaceChildren();
+    for (const [url, label] of [
+      [photo.reference, photo.record || T("Evidence", "წყარო")],
+      [photo.source, photo.author], [photo.terms, photo.license],
+    ]) {
+      if (!url?.startsWith("https://")) continue;
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = label;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      credit.append(a);
+    }
+    next.hidden = items.length < 2;
+    next.textContent = (index+1) + " / " + items.length + " · " + T("Next find", "შემდეგი აღმოჩენა") + " →";
+  }
+  next.onclick = () => { index = (index + 1) % items.length; show(); };
+  show();
+}
+
+// Spiral presentation. One selectable star per agency record.
+// Decorative dust is never picked. Only explicit profile crosswalks carry photos.
+function showConstellation(root, rows, photos, eras, T, openAtlas) {
+  root.innerHTML = `
+<canvas tabindex="0" aria-label="${T("Drag or use arrows to rotate. Enter selects the next photographed place. Home resets.", "გადაადგილეთ ან გამოიყენეთ ისრები. Enter აჩვენებს შემდეგ ფოტოს. Home აბრუნებს საწყის ხედს.")}"></canvas>
+<div class="skyTitle"><small>${T("Georgian Atlas", "საქართველოს ატლასი")} · 01</small>
+<h2>${T("Archaeological Universe", "არქეოლოგიური სამყარო")}</h2></div>
+<div class="skyTools">
+<button class="skyMotion"></button>
+<button aria-label="${T("Zoom in", "გადიდება")}" data-zoom="in">+</button>
+<button aria-label="${T("Zoom out", "შემცირება")}" data-zoom="out">−</button>
+<button aria-label="${T("Reset view", "საწყისი ხედი")}" class="skyReset">↺</button></div>
+<div class="skyPreview" hidden><strong></strong><section></section></div>
+<div class="skyFoot"><div aria-live="polite"><small></small><h3></h3>
+<a target="_blank" rel="noopener noreferrer"></a> <button class="skyOpen">${T("Locate on map", "რუკაზე ნახვა")} →</button></div>
+<button class="skyNext">${T("Next star", "შემდეგი ვარსკვლავი")} &nbsp; →</button></div>
+<div class="skyHint">${T("Drag to orbit · Gold rings mark photos · Positions are illustrative", "გადაადგილეთ · ოქროს რგოლები აღნიშნავს ფოტოებს · განლაგება პირობითია")}</div>`;
+  const $ = (q) => root.querySelector(q),
+    cv = $("canvas"),
+    c = cv.getContext("2d"),
+    tau = Math.PI * 2,
+    { sin, cos, min, max, pow, round } = Math,
+    clamp = (x, l = 0, h = 1) => max(l, min(h, x)),
+    mix = (x, y, t) => x + (y - x) * t,
+    rand = (i) => {
+      let s = sin(i * 23.745 + 9.235) * 64783.713;
+      return s - Math.floor(s);
+    },
+    motion = matchMedia("(prefers-reduced-motion: reduce)"),
+    pt = (e) => {
+      let r = cv.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top];
+    };
+  let w, h, m, d;
+  function dot(x, y, r, col) {
+    c.beginPath();
+    c.arc(x, y, r, 0, tau);
+    c.fillStyle = col;
+    c.fill();
+  }
+  function ring(x, y, r, col, b = 0.7) {
+    c.beginPath();
+    c.arc(x, y, r, 0, tau);
+    c.lineWidth = b;
+    c.strokeStyle = col;
+    c.stroke();
+  }
+  const sprites = new Map();
+  function light(x, y, r, col) {
+    if (x + r < 0 || y + r < 0 || x - r > w || y - r > h) return;
+    if (!sprites.has(col)) {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 128;
+      const ctx = sprite.getContext("2d");
+      const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, col);
+      g.addColorStop(1, col.slice(0, 7) + "00");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      sprites.set(col, sprite);
+    }
+    c.drawImage(sprites.get(col), x - r, y - r, r * 2, r * 2);
+  }
+  function line(x, y, a, b, col, t = 0.7) {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(a, b);
+    c.lineWidth = t;
+    c.strokeStyle = col;
+    c.stroke();
+  }
+  function size() {
+    w = cv.clientWidth;
+    h = cv.clientHeight;
+    m = w <= 530;
+    d = Math.min(2, devicePixelRatio || 1);
+    cv.width = round(w * d);
+    cv.height = round(h * d);
+    c.setTransform(d, 0, 0, d, 0, 0);
+    prepare();
+    draw();
+  }
+
+  const colors = [
+    "#9aceff",
+    "#81ead1",
+    "#ffd28b",
+    "#ff9563",
+    "#c8aeff",
+    "#67d9f9",
+    "#fa91be",
+    "#9eabc2",
+  ];
+  const vani = rows.findIndex((r) => r[0] === "10291");
+  let driftX = 0,
+    driftY = 0;
+  let yaw = 0.17,
+    tilt = 0.57,
+    zoom = 1,
+    selected = vani,
+    focus = 0,
+    offset = null,
+    back,
+    hits = [],
+    frame = 0;
+  function coords(index) {
+    // The local database and the offline export return different orders.
+    // Keep Vani at the original mockup's opening point and seed the rest by ID.
+    const i = index === vani ? 2977 : Number(rows[index][0]) + 0.5;
+    let j = rows[index][2][0],
+      r = pow(rand(i + 55.7), 0.64),
+      a = (j * tau) / 8 + 3.4 * r + (rand(i + 41) - 0.5) * (0.35 + r * 0.5),
+      q = 0.035 + r * 0.98;
+    return [
+      q * cos(a),
+      q * sin(a),
+      (rand(i + 111) - 0.5) * (0.18 + 0.21 * (1 - r)),
+      j,
+    ];
+  }
+  const stars = rows.map((r, i) => coords(i));
+  // Keep the decorative geometry stable. Reproject it with the real stars
+  // instead of reseeding thousands of particles on every animation frame.
+  const dust = Array.from({ length: 3200 }, (_, i) => {
+    const k = i % 8, r = rand(i + 24);
+    const a = (k * tau) / 8 + 3.4 * r + (rand(i + 99) - 0.5) * 0.51;
+    return {
+      point: [r * cos(a), r * sin(a), (rand(i + 1) - 0.5) * 0.11],
+      radius: 0.19 + rand(i) * 0.27,
+      color: colors[k] + "53",
+    };
+  });
+  function prepare() {
+    back = document.createElement("canvas");
+    back.width = w * d;
+    back.height = h * d;
+    let g = back.getContext("2d");
+    g.scale(d, d);
+    g.fillStyle = "#030915";
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2200; i++) {
+      g.fillStyle = "rgba(195,218,250," + (0.06 + rand(i + 1) * 0.52) + ")";
+      let z = 0.3 + rand(i) ** 6;
+      g.fillRect(rand(i + 12) * w, rand(i + 80) * h, z, z);
+    }
+  }
+  function draw() {
+    c.drawImage(back, 0, 0, w, h);
+    hits = [];
+    let cx = w * 0.485,
+      cy = h * 0.49,
+      rad = min(w * 0.435, h * 0.685) * (m ? 1.06 : 1) * zoom;
+    const sy = sin(yaw), cyaw = cos(yaw), st = sin(tilt), ct = cos(tilt);
+    function rot(s) {
+      let [x, y, z] = s,
+        u = x * cyaw - y * sy,
+        v = x * sy + y * cyaw,
+        a = v * st - z * ct,
+        b = v * ct + z * st;
+      let dep = 1 / (1 - b * 0.32);
+      return [
+        (u * 0.964 + a * 0.264) * dep,
+        (a * 0.964 - u * 0.264) * dep,
+        dep,
+      ];
+    }
+    const sel = rot(offset || stars[selected]);
+    function project(s) {
+      let [x, y, z] = rot(s);
+      return [
+        cx + rad * (x - sel[0] * focus) + driftX * (z - 1),
+        cy + rad * (y - sel[1] * focus) + driftY * (z - 1),
+        z,
+      ];
+    }
+    c.globalCompositeOperation = "lighter";
+    for (let k = 0; k < 8; k++) {
+      let col = colors[k];
+      for (let i = 0; i < 50; i++) {
+        let r = i / 50,
+          a = (k * tau) / 8 + 3.4 * r,
+          [x, y] = project([r * cos(a), r * sin(a), 0]);
+        light(x, y, rad * (0.09 + 0.13 * r), col + (k === 7 ? "03" : "07"));
+      }
+    }
+    for (const grain of dust) {
+      const [x, y] = project(grain.point);
+      if (x > 0 && x < w && y > 0 && y < h)
+        dot(x, y, grain.radius, grain.color);
+    }
+    let [x0, y0] = project([0, 0, 0]);
+    light(x0, y0, rad * 0.235, "#e9984c5c");
+    light(x0, y0, rad * 0.075, "#fff1c78c");
+    for (let i = 0; i < stars.length; i++) {
+      let [x, y, z] = project(stars[i]);
+      if (x < 0 || x > w || y < 0 || y > h) continue;
+      hits.push([x, y, i]);
+      let k = stars[i][3],
+        col = colors[k],
+        r =
+          (0.39 + 1.02 * rand(Number(rows[i][0]) + 9) ** 3) *
+          z *
+          min(zoom, 2.1) *
+          (k === 7 ? 0.69 : 1);
+      dot(x, y, r, col + (k === 7 ? "a8" : "dd"));
+      if (photos[rows[i][0]]) {
+        light(x, y, 14, "#ffc05685");
+        ring(x, y, 5, "#ffdea6", 1);
+        dot(x, y, 2.1, "#fff2c8");
+      } else if (r > 1.17) {
+        light(x, y, r * 4.8, col + "55");
+        if (r > 1.65) {
+          line(x - 4 * r, y, x + 4 * r, y, col + "91", 0.52);
+          line(x, y - 4 * r, x, y + 4 * r, col + "91", 0.52);
+        }
+      }
+    }
+    c.globalCompositeOperation = "source-over";
+    let [px, py] = project(stars[selected]);
+    if (px < 0 || px > w || py < 0 || py > h) return;
+    light(px, py, 28, "#ffb440cc");
+    ring(px, py, 10, "#fff8df", 1);
+    ring(px, py, 16, "#ffe9b791");
+    dot(px, py, 3.5, "#fff7dd");
+    let dir = px > w * 0.5 ? -1 : 1,
+      up = py < 135 ? 1 : -1;
+    line(px + dir * 11, py + up * 11, px + dir * 30, py + up * 30, "#ffebc1");
+    line(px + dir * 30, py + up * 30, px + dir * 58, py + up * 30, "#ffebc1");
+    c.textAlign = dir > 0 ? "left" : "right";
+    c.font = "italic 17px Georgia";
+    c.shadowColor = "#000";
+    c.shadowBlur = 6;
+    c.fillStyle = "#ffedcd";
+    c.fillText(nameOf(selected), px + dir * 32, py + up * 30 - 6, w * 0.3);
+    c.shadowBlur = 0;
+  }
+
+  const nameOf = (i) => photos[rows[i][0]]?.name || rows[i][1];
+  const tour = rows
+    .map((r, i) => i)
+    .filter((i) => photos[rows[i][0]])
+    .sort((a, b) => Number(rows[a][0]) - Number(rows[b][0]));
+  const card = $(".skyPreview");
+  let pinned = false,
+    shown = -1,
+    drag = null,
+    redraw = 0;
+  function preview(i) {
+    if (shown === i) return;
+    shown = i;
+    card.hidden = i < 0;
+    if (i < 0) return;
+    const [id, , epochs] = rows[i],
+      photo = photos[id];
+    card.querySelector("strong").textContent = nameOf(i);
+    const body = card.querySelector("section");
+    if (photo) showFinds(body, photo.items, T);
+    else {
+      body.innerHTML = "<span></span>";
+      body.querySelector("span").textContent = T("No linked photograph", "ფოტო არ არის მიბმული") + " · " + epochs.map(j=>eras[j]).join(" · ") + " · #" + id;
+    }
+  }
+  function report() {
+    const [id, , epochs] = rows[selected];
+    $(".skyFoot small").textContent = epochs.map((j) => eras[j]).join(" · ");
+    $(".skyFoot h3").textContent = nameOf(selected);
+    const a = $(".skyFoot a");
+    a.textContent = T("Registry #", "რეესტრი #") + id + " ↗";
+    a.href = "https://memkvidreoba.gov.ge/immovable-monument/" + id;
+    $(".skyOpen").hidden = !openAtlas;
+  }
+  const toggle = $(".skyMotion");
+  const cruise = 0.24; // radians per second
+  let automatic = !motion.matches, orbitFrame = 0, last = 0;
+  let speed = 0, pitchSpeed = 0, inspecting = false, disposed = false;
+
+  function orbit(now) {
+    orbitFrame = 0;
+    if (disposed || !automatic || drag || frame || inspecting || document.hidden) return;
+    if (!last) last = now;
+    const elapsed = now - last;
+    // Limit canvas work while keeping rotation independent of display refresh.
+    if (elapsed >= 30) {
+      const dt = min(elapsed / 1000, 0.1);
+      last = now;
+      const decay = Math.exp(-3.2 * dt);
+      speed = cruise + (speed - cruise) * decay;
+      pitchSpeed *= decay;
+      yaw += speed * dt;
+      tilt = clamp(tilt + pitchSpeed * dt, -1.35, 1.35);
+      draw();
+    }
+    orbitFrame = requestAnimationFrame(orbit);
+  }
+  function syncOrbit() {
+    cancelAnimationFrame(orbitFrame);
+    orbitFrame = last = 0;
+    if (!disposed && automatic && !drag && !frame && !inspecting && !document.hidden)
+      orbitFrame = requestAnimationFrame(orbit);
+  }
+  function setAutomatic(enabled) {
+    automatic = enabled;
+    speed = pitchSpeed = 0;
+    toggle.textContent = enabled ? "Ⅱ" : "▶";
+    toggle.title = toggle.ariaLabel = enabled
+      ? T("Pause rotation", "ბრუნვის შეჩერება")
+      : T("Start rotation", "ბრუნვის დაწყება");
+    syncOrbit();
+  }
+  function preference() {
+    setAutomatic(!motion.matches);
+  }
+  toggle.onclick = () => setAutomatic(!automatic);
+  motion.addEventListener("change", preference);
+  document.addEventListener("visibilitychange", syncOrbit);
+
+  function stopFlight() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    syncOrbit();
+  }
+  function invalidate() {
+    if (!redraw)
+      redraw = requestAnimationFrame(() => {
+        redraw = 0;
+        draw();
+      });
+  }
+  function fly(i) {
+    inspecting = false;
+    speed = pitchSpeed = 0;
+    stopFlight();
+    const prev = offset || stars[selected],
+      start = performance.now(),
+      a = yaw,
+      f = focus,
+      z = zoom;
+    selected = i;
+    pinned = true;
+    report();
+    preview(i);
+    function tick(now) {
+      let t = motion.matches || !automatic ? 1 : clamp((now - start) / 650);
+      t = t * t * (3 - 2 * t);
+      offset = t < 1 ? prev.map((v, k) => mix(v, stars[selected][k], t)) : null;
+      yaw = a + 0.33 * t;
+      focus = mix(f, 1, t);
+      zoom = mix(z, 2.15, t);
+      draw();
+      frame = t < 1 ? requestAnimationFrame(tick) : 0;
+      if (!frame) syncOrbit();
+    }
+    tick(start);
+  }
+  function pick(x, y, touch = false) {
+    let best = touch ? 18 : 8,
+      k = -1;
+    for (const [u, v, i] of hits) {
+      const distance = Math.hypot(u - x, v - y);
+      const score =
+        distance - (i === selected ? 10 : photos[rows[i][0]] ? 6 : 0);
+      if (score < best) {
+        best = score;
+        k = i;
+      }
+    }
+    return k;
+  }
+  cv.onpointerdown = (e) => {
+    if (drag) return;
+    stopFlight();
+    cv.setPointerCapture(e.pointerId);
+    const [x, y] = pt(e);
+    drag = { id: e.pointerId, x, y, yaw, tilt, moved: false, time: e.timeStamp };
+    inspecting = false;
+    speed = pitchSpeed = 0;
+    syncOrbit();
+  };
+  cv.onpointermove = (e) => {
+    const [x, y] = pt(e);
+    if (!drag) {
+      if (e.pointerType === "touch" || frame) return;
+      // Perspective parallax without moving the pointer target during a click.
+      if (!motion.matches) {
+        driftX = (x / w - 0.5) * 38;
+        driftY = (y / h - 0.5) * 38;
+        invalidate();
+      }
+      const i = pick(x, y);
+      // A photographed point should not escape while someone aims at it.
+      const hold = i >= 0 && Boolean(photos[rows[i][0]]);
+      if (hold !== inspecting) {
+        inspecting = hold;
+        syncOrbit();
+      }
+      cv.style.cursor = i < 0 ? "grab" : "pointer";
+      preview(pinned ? selected : i);
+      return;
+    }
+    if (e.pointerId !== drag.id) return;
+    const dx = x - drag.x,
+      dy = y - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    drag.moved = true;
+    pinned = false;
+    preview(-1);
+    const nextYaw = drag.yaw + (dx / w) * 5.4;
+    const nextTilt = clamp(drag.tilt + (dy / h) * 3.4, -1.35, 1.35);
+    const dt = max(0.008, (e.timeStamp - drag.time) / 1000);
+    speed = clamp((nextYaw - yaw) / dt, -3.2, 3.2);
+    pitchSpeed = clamp((nextTilt - tilt) / dt, -1.5, 1.5);
+    drag.time = e.timeStamp;
+    yaw = nextYaw;
+    tilt = nextTilt;
+    invalidate();
+  };
+  cv.onpointerup = (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const click = !drag.moved;
+    // A held release loses its impulse gradually, even on slower touch devices.
+    const retained = Math.exp(-max(0, e.timeStamp - drag.time - 60) / 110);
+    speed *= retained;
+    pitchSpeed *= retained;
+    drag = null;
+    syncOrbit();
+    if (!click) return;
+    const [x, y] = pt(e),
+      i = pick(x, y, e.pointerType === "touch");
+    if (i >= 0) fly(i);
+    else {
+      pinned = false;
+      preview(-1);
+    }
+  };
+  cv.onlostpointercapture = cv.onpointercancel = (e) => {
+    if (drag?.id !== e.pointerId) return;
+    drag = null;
+    speed = pitchSpeed = 0;
+    syncOrbit();
+  };
+  cv.onpointerleave = (e) => {
+    if (!(e.relatedTarget instanceof Node && card.contains(e.relatedTarget)))
+      releaseHover();
+  };
+  function releaseHover() {
+    inspecting = false;
+    preview(pinned ? selected : -1);
+    syncOrbit();
+  }
+  card.onpointerleave = releaseHover;
+  function reset() {
+    inspecting = false;
+    speed = pitchSpeed = 0;
+    stopFlight();
+    selected = vani;
+    driftX = driftY = 0;
+    pinned = false;
+    preview(-1);
+    offset = null;
+    yaw = 0.17;
+    tilt = 0.57;
+    focus = 0;
+    zoom = 1;
+    report();
+    draw();
+  }
+  function move(delta) {
+    stopFlight();
+    zoom = clamp(zoom * delta, 0.55, 4);
+    focus = clamp((zoom - 1) * 1.5);
+    invalidate();
+  }
+  $(".skyReset").onclick = reset;
+  $('[data-zoom="in"]').onclick = () => move(1.33);
+  $('[data-zoom="out"]').onclick = () => move(0.75);
+  $(".skyNext").onclick = () =>
+    fly(tour[(tour.indexOf(selected) + 1) % tour.length] ?? vani);
+  if (openAtlas) $(".skyOpen").onclick = () => openAtlas(rows[selected][0]);
+  cv.onkeydown = (e) => {
+    if (e.key === "Enter") $(".skyNext").click();
+    else if (e.key === "Home") reset();
+    else if (e.key === "+" || e.key === "=") move(1.33);
+    else if (e.key === "-") move(0.75);
+    else if (e.key.startsWith("Arrow")) {
+      stopFlight();
+      yaw += e.key === "ArrowRight" ? 0.2 : e.key === "ArrowLeft" ? -0.2 : 0;
+      tilt = clamp(
+        tilt + (e.key === "ArrowDown" ? 0.15 : e.key === "ArrowUp" ? -0.15 : 0),
+        -1.35,
+        1.35,
+      );
+      invalidate();
+    } else return;
+    e.preventDefault();
+  };
+  report();
+  size();
+  preference();
+  const observer = new ResizeObserver(() => {
+    if (w !== cv.clientWidth || h !== cv.clientHeight) size();
+  });
+  observer.observe(cv);
+  return () => {
+    disposed = true;
+    motion.removeEventListener("change", preference);
+    document.removeEventListener("visibilitychange", syncOrbit);
+    observer.disconnect();
+    stopFlight();
+    cancelAnimationFrame(redraw);
+  };
+}

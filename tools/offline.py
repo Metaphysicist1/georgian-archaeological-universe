@@ -30,12 +30,22 @@ def bundle():
     )
     tables = [
         json.loads((public / f"{name}.json").read_text())
-        for name in ["registry", "profiles", "credits"]
+        for name in ["registry", "profiles", "credits", "finds"]
     ]
     images = {
-        key: asset("finds/vani-gold.jpg" if key == "vani" else key + ".jpg", "image/jpeg")
+        key: asset(
+            "finds/vani-gold.jpg" if key == "vani" else key + ".jpg", "image/jpeg"
+        )
         for key in tables[2]
     }
+    for item in tables[3]:
+        default = (
+            "finds/vani-gold.jpg"
+            if item["profile"] == "vani"
+            else item["profile"] + ".jpg"
+        )
+        if item["asset"] != default:
+            images["find:" + item["id"]] = asset(item["asset"], "image/jpeg")
     package = {
         "tables": tables,
         "images": images,

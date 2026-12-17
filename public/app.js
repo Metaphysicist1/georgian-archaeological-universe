@@ -456,6 +456,10 @@ function showDetail() {
           : r.epochs.map(era).join(" · "),
     ) +
     "</div>";
+  const objects = siteFinds(r);
+  if (objects.length) {
+    content += '<button id="findPhotos">' + T("View finds", "აღმოჩენების ნახვა") + " (" + objects.length + ") →</button>";
+  }
   if (phases) {
     content +=
       phases.map((p) => "<p>" + esc(ka ? p.ka : p.text) + "</p>").join("") +
@@ -523,6 +527,10 @@ function showDetail() {
         button("next", "next", T("Next", "შემდეგი")) +
         "</div>"
       : "");
+  if (objects.length) $("#findPhotos").onclick = () => {
+    modal('<h2>' + esc(title(r)) + '</h2><section class="findViewer"></section>');
+    showFinds($(".findViewer"), objects, T);
+  };
   $("#dismiss").className = "close";
   $("#dismiss").onclick = () => choose(null);
   detail.scrollTop = 0;
@@ -596,6 +604,13 @@ function render() {
           "Drag to rotate · Lines connect records in the same region and epoch",
           "გადაადგილებით მოაბრუნეთ · ხაზები აერთიანებს ერთ მხარესა და ეპოქას",
         );
+  if (mode === "universe") {
+    const spiral = document.createElement("button");
+    spiral.id = "showSpiral";
+    spiral.textContent = T("Photo constellation", "ფოტოების თანავარსკვლავედი");
+    spiral.onclick = presentSky;
+    $("#hint").prepend(spiral);
+  }
   showDetail();
   sky.display(visible, selected, mode, epoch);
   const hash = new URLSearchParams({
@@ -710,11 +725,83 @@ document.onkeydown = (e) => {
     } else choose(null);
   }
 };
+let finds = [];
+function siteFinds(row) {
+  const id = String(row.agency || row.id);
+  return finds.filter(f => f.agency === id).map(f => ({
+    ...f,
+    caption: T(f.en, f.ka),
+    src: archive ? archive.images["find:" + f.id] || archive.images[f.profile] : "assets/" + f.asset,
+  }));
+}
+function presentSky() {
+  const keys = Object.keys(eras);
+  const rows = all
+    .filter((r) => !r.sources)
+    .map((r) => [r.id, title(r), r.epochs.map((e) => keys.indexOf(e))]);
+  const photos = {};
+  for (const profile of profiles) {
+    if (!profile.agency) continue;
+    const items = siteFinds(profile);
+    if (!items.length && !credits[profile.id]) continue;
+    if (!items.length) {
+      const [source, author, license, terms] = credits[profile.id];
+      items.push({
+        src: photoURL(profile.id), source, author, license, terms,
+        caption: T("Site photograph", "ძეგლის ფოტო") + " · " + place(profile),
+      });
+    }
+    photos[profile.agency] = {name: title(profile), items};
+  }
+  stop();
+  hideMenus();
+  dialog.innerHTML = '<section class="spiral"></section>';
+  dialog.setAttribute(
+    "aria-label",
+    T("Archaeological Universe", "არქეოლოგიური სამყარო"),
+  );
+  dialog.showModal();
+  let destination;
+  const close = showConstellation(
+    $(".spiral"),
+    rows,
+    photos,
+    keys.map(era),
+    T,
+    (id) => {
+      destination =
+        profiles.find((p) => String(p.agency) === id) ||
+        all.find((r) => r.id === id);
+      dialog.close();
+    },
+  );
+  $(".spiral canvas").focus();
+  dialog.addEventListener(
+    "close",
+    () => {
+      close();
+      dialog.removeAttribute("aria-label");
+      dialog.replaceChildren();
+      if (destination) {
+        mode = "map";
+        clearFilters();
+        choose(destination);
+        $("#dismiss")?.focus({ preventScroll: true });
+      } else {
+        render();
+        ($("#showSpiral") || $("#sky")).focus({ preventScroll: true });
+      }
+    },
+    { once: true },
+  );
+  history.replaceState(null, "", "#view=constellation&lang=" + T("en", "ka"));
+}
+
 async function start() {
-  const [registry, stories, photos] =
+  const [registry, stories, photos, objects] =
     archive?.tables ||
     (await Promise.all(
-      ["registry", "profiles", "credits"].map(async (f) => {
+      ["registry", "profiles", "credits", "finds"].map(async (f) => {
         const response = await fetch(f + ".json");
         if (!response.ok) throw Error(f);
         return response.json();
@@ -731,6 +818,7 @@ async function start() {
     ],
   };
   profiles = stories;
+  finds = objects || [];
   for (const r of profiles) r.epochs = r.phases.map((p) => p.epoch);
   for (const r of profiles.concat(registry)) {
     if (
@@ -792,6 +880,7 @@ async function start() {
   $("#replay").onclick = opening;
   if (![...params.keys()].some((key) => key !== "lang")) opening();
   init();
+  if (params.get("view") === "constellation") presentSky();
 }
 start().catch((e) => {
   console.error(e);
