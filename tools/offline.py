@@ -57,6 +57,10 @@ def bundle():
         doc = doc.replace(
             f'<script src="{name}.js"></script>', "<script>" + source + "</script>"
         )
+    for suffix, mime in [("webp", "image/webp"), ("mp4", "video/mp4")]:
+        name = "cinema/flight." + suffix
+        data = b64encode((public / name).read_bytes()).decode()
+        doc = doc.replace(name, "data:" + mime + ";base64," + data)
     doc = doc.replace("assets/relief.webp", asset("relief.webp", "image/webp"))
     if "<script src=" in doc or 'href="style.css"' in doc:
         raise ValueError("Unexpected template")
