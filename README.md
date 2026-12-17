@@ -52,3 +52,7 @@ python3 browser_check.py
 The browser checks use Python Playwright and installed Google Chrome, plus optional axe-core at `.cache/node_modules/axe-core/axe.min.js`. They serve only public files on a disposable loopback port and exercise the offline file when present. Source links are evidence references, not a guarantee of continued availability.
 
 Relief uses [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) with [source attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), including NASA SRTM, USGS, GMTED2010 and ETOPO1. The national outline uses [Natural Earth](https://www.naturalearthdata.com/). It gives geographic context only. Wikimedia Commons photographs are distributed with [individual credits and licenses](public/credits.json). DM Sans and EB Garamond use the SIL Open Font License included in public/assets.
+
+## Across Georgia
+
+Open [Across Georgia](public/across-georgia.html) and select Vani, Uplistsikhe or Dmanisi directly on the map. The flight uses sampled Mapzen elevation with vertical exaggeration. Scrub back to the constellation or pause to orbit the landscape. Each destination includes a photograph and links to its evidence. The page bundles its terrain, records and photographs for offline use. Opening linked sources requires a connection.
