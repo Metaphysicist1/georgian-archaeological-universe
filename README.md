@@ -8,7 +8,9 @@ python3 -m http.server 4392 --bind 127.0.0.1 --directory public
 
 Open [the Atlas](http://127.0.0.1:4392/). To use it without a server, run `python3 tools/offline.py` and open `Atlas.html`. The app uses local data, terrain, images and fonts. Following a source or credit link needs an internet connection. The separate Artefacts explorer link is available only in the served version.
 
-## Opening journey
+## Photo constellation and Vani journey
+
+The homepage opens the interactive photo constellation. Press Escape or close the constellation to return to the atlas. Select the sun to play the Vani journey, or open `#view=journey`.
 
 The Atlas opens in English. Choose **ქა** for Georgian, or open a link ending in `#lang=ka`. The flight over Vani plays behind the gold ornament. Scroll, swipe or use the arrows to bring the stag closer, locate Vani on the map and see the sites grouped by period. Reverse the gesture to retrace the journey. Home and End jump to the beginning and the constellation. Choose **Explore in 3D** to rotate the universe with Vani selected. The brief ring of points around the photograph is a transition with no spatial meaning.
 
