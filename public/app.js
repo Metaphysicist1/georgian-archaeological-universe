@@ -2,7 +2,9 @@
 const $ = (s) => document.querySelector(s);
 const embedded = document.querySelector("#offline");
 const archive = embedded ? JSON.parse(embedded.textContent) : null;
-const photoURL = (id) => archive?.images[id] || "assets/" + id + ".jpg";
+const photoURL = (id) =>
+  archive?.images[id] ||
+  (id === "vani" ? "assets/finds/vani-gold.jpg" : "assets/" + id + ".jpg");
 const glyphs = {
   map: "M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15M15 6v15",
   universe: "M12 2a10 10 0 1 0 .01 0M3 13Q-5 25 14 15T21 6M10 10h.01",
@@ -718,7 +720,16 @@ async function start() {
         return response.json();
       }),
     ));
-  credits = photos;
+  // The companion catalogue keeps the bronze torso. Atlas follows the gold ornament.
+  credits = {
+    ...photos,
+    vani: [
+      "https://commons.wikimedia.org/wiki/File:Gold_Headdress_-_Pre-Christian_Era_-_Pre-Christian_Gold_Relic_-_Museum_of_Georgia_-_Tbilisi_-_Georgia_(18711160870).jpg",
+      "Adam Jones",
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/",
+    ],
+  };
   profiles = stories;
   for (const r of profiles) r.epochs = r.phases.map((p) => p.epoch);
   for (const r of profiles.concat(registry)) {
@@ -770,7 +781,7 @@ async function start() {
           region = kind = query.value = "";
           epoch = "all";
           nearby = [];
-          selected = profiles.find((r) => r.id === "dmanisi");
+          selected = profiles.find((r) => r.id === "vani");
           sky.reset();
           init();
         } else render();

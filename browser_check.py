@@ -18,6 +18,7 @@ class Public(SimpleHTTPRequestHandler):
 def opening(page, mobile):
     """Use actual wheel and finger input before exercising navigation shortcuts."""
     page.wait_for_selector("#journey")
+    assert page.locator("html").get_attribute("lang") == "en"
     assert page.locator("main").evaluate("node => node.inert")
     assert page.locator(".mark img").evaluate("img => img.complete && img.naturalWidth > 0")
     assert page.locator(".caption h2").inner_text() == "Beneath Georgia"
@@ -51,15 +52,37 @@ def opening(page, mobile):
             return box.bottom < bottom.top && scene.scrollWidth <= scene.clientWidth;
         }""")
 
-    chapter("Dmanisi")
+    chapter("Vani")
+    assert "GNM 1-2005/1" in page.inner_text(".caption")
+    assert page.locator('.caption a[href="explorer.html"]').count() == 1
     page.keyboard.press("ArrowDown")
-    chapter("Skull 5")
-    assert page.locator('.caption a[href$="/24136960/"]').count() == 1
+    chapter("Hidden deer")
+    assert page.locator('.caption a[href$="/objects/headdress/"]').count() == 1
+    page.wait_for_function("() => document.querySelector('.loupe')?.offsetWidth > 0")
+    lens = page.locator(".loupe")
+    original = lens.bounding_box()
+    assert original
+    x = original["x"] + original["width"] * 1.25
+    y = original["y"] + original["height"] / 2
+    if mobile:
+        page.touchscreen.tap(x, y)
+    else:
+        page.mouse.move(x, y)
+    page.wait_for_function(
+        "(left) => document.querySelector('.loupe').getBoundingClientRect().x > left + 10",
+        arg=original["x"],
+    )
+    lens.focus()
+    before = lens.bounding_box()
+    assert before
+    page.keyboard.press("ArrowRight")
+    page.wait_for_function("(x) => document.querySelector('.loupe').getBoundingClientRect().x > x", arg=before["x"])
+    assert page.locator(".caption h2").inner_text() == "Hidden deer"
     page.click(".translate")
-    chapter("თავის ქალა №5")
+    chapter("დამალული ირმები")
     page.click(".translate")
     page.keyboard.press("ArrowUp")
-    chapter("Dmanisi")
+    chapter("Vani")
     page.keyboard.press("Home")
     chapter("Beneath Georgia")
     page.keyboard.press("End")
@@ -68,15 +91,25 @@ def opening(page, mobile):
     page.wait_for_selector("#journey", state="detached")
     page.wait_for_selector(".handoff", state="detached")
     assert page.locator("#universe").get_attribute("aria-pressed") == "true"
-    assert page.inner_text("#detail h2") == "Dmanisi"
-    assert "site=dmanisi" in page.url
+    assert page.inner_text("#detail h2") == "Vani"
+    assert "site=vani" in page.url
+    assert "vani-gold" in (page.locator("#detail .hero img").get_attribute("src") or "")
+    page.click(".hero")
+    assert "Adam Jones" in page.inner_text("dialog")
+    page.keyboard.press("Escape")
     page.reload()
     page.wait_for_selector(".pin.active")
     assert page.locator("#journey").count() == 0
     page.click("#replay")
     chapter("Beneath Georgia")
+    page.locator(".route button").nth(2).click()
+    chapter("Hidden deer")
+    lens.focus()
+    page.keyboard.press("End")
+    chapter("Through time")
+    assert page.evaluate("document.activeElement.id === 'journey'")
     page.keyboard.press("Escape")
-    assert page.inner_text("#detail h2") == "Dmanisi"
+    assert page.inner_text("#detail h2") == "Vani"
     assert page.locator("#journey").count() == 0
     print("Opening passed", "touch" if mobile else "wheel", flush=True)
 
@@ -209,7 +242,10 @@ if __name__ == "__main__":
             page.goto(offline.resolve().as_uri())
             page.emulate_media(reduced_motion="reduce")
             page.locator(".route button").nth(2).click()
-            page.wait_for_selector('.caption h2:text("Skull 5")')
+            page.wait_for_selector('.caption h2:text("Hidden deer")')
+            page.wait_for_selector('.loupe')
+            assert page.locator('a[href="explorer.html"]').count() == 0
+            assert 'skull-5.webp' not in offline.read_text()
             assert page.locator(".mark img").evaluate("img => img.naturalWidth > 0")
             page.locator("#journey .skip").click()
             page.wait_for_selector(".pin.active")

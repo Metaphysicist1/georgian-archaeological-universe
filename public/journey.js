@@ -19,6 +19,7 @@ function startJourney({
   view.innerHTML = `
     <div class="frame">
       <canvas aria-hidden="true"></canvas>
+      <button class="loupe" hidden></button>
       <div class="scene-top">
         <div class="mark"><img src="${document.querySelector("#replay img").getAttribute("src")}" alt=""><span></span></div>
         <button class="translate"></button>
@@ -43,7 +44,7 @@ function startJourney({
   const narrow = matchMedia(
     "(max-width:700px) and (orientation:portrait), (max-aspect-ratio:4/5)",
   );
-  const focus = rows.find((r) => r.id === "dmanisi");
+  const focus = rows.find((r) => r.id === "vani");
   const [fx, fy] = sky.merc(focus.lon, focus.lat);
   const field = rows.map((r) => ({
     r,
@@ -51,20 +52,15 @@ function startJourney({
     orbit: sky.orbitPosition(r),
     color: colors[r.epochs[0]],
   }));
-  const site = new Image(),
-    skull = new Image();
-  site.src = photoURL("dmanisi");
-  skull.src = "assets/skull-5.webp";
-  const [photo, author, license, terms] = credits.dmanisi;
+  const gold = new Image();
+  gold.src = photoURL(focus.id);
+  const [photo, author, license, terms] = credits[focus.id];
+  const catalogue =
+    "https://golden-fleece.fitzmuseum.cam.ac.uk/objects/headdress/";
+  const lens = el(".loupe");
   function imageNotice() {
     const current =
-      chapter === 1
-        ? site
-        : chapter === 2
-          ? skull
-          : chapter === 0
-            ? sky.relief
-            : null;
+      chapter === 0 ? sky.relief : chapter === 1 || chapter === 2 ? gold : null;
     const caption = el(".caption");
     if (
       current?.complete &&
@@ -92,53 +88,57 @@ function startJourney({
     sceneY = 0,
     sceneRadius = 0;
   function captions(n) {
+    const credit = link(photo, author) + " · " + link(terms, license);
+    const companion = document.getElementById("deck-explorer");
     const chapters = [
       [
         T("Beneath Georgia", "საქართველოს სიღრმეში"),
         T(
-          "Follow one point back 1.8 million years.",
-          "ერთი წერტილიდან 1,8 მილიონი წლით უკან იმოგზაურეთ.",
+          "Follow the gold to Vani, a city of ancient Colchis.",
+          "გაჰყევით ოქროს კვალს ვანისკენ, ძველი კოლხეთის ქალაქისკენ.",
         ),
         "",
       ],
       [
-        T("Dmanisi", "დმანისი"),
+        T("Vani", "ვანი"),
         T(
-          "Beneath a medieval town, archaeologists uncovered stone tools and the remains of early humans.",
-          "შუა საუკუნეების ნაქალაქარის ქვეშ არქეოლოგებმა ქვის იარაღები და ადრეული ადამიანების ნაშთები აღმოაჩინეს.",
+          "In the late 4th century BCE, a Colchian goldsmith shaped a stag into a headdress ornament. Archaeologists found it in Grave 24.",
+          "ძვ. წ. IV საუკუნის ბოლოს კოლხმა ოქრომჭედელმა თავსამკაულზე ირემი გამოსახა. არქეოლოგებმა ის 24-ე სამარხში იპოვეს.",
         ),
-        link(focus.sources[2].url, "UNESCO") +
+        link(catalogue, "GNM 1-2005/1") +
           " · " +
-          link(photo, author) +
-          " · " +
-          link(terms, license),
+          credit +
+          (companion
+            ? '<br><a href="explorer.html">' +
+              T("Explore more finds", "სხვა აღმოჩენები") +
+              "</a>"
+            : ""),
       ],
       [
-        T("Skull 5", "თავის ქალა №5"),
+        T("Hidden deer", "დამალული ირმები"),
         T(
-          "About 1.8 million years ago, this individual lived here. The cranium and jaw belong together.",
-          "დაახლოებით 1,8 მილიონი წლის წინ ეს ადამიანი აქ ცხოვრობდა. თავის ქალა და ქვედა ყბა ერთ ინდივიდს ეკუთვნის.",
+          "Can you find three smaller deer around the stag? Move the lens or tap the gold to look closer.",
+          "იპოვით სამი პატარა ირმის გამოსახულებას დიდი ირმის გარშემო? გადააადგილეთ ლუპა ან შეეხეთ ოქროს.",
         ),
-        link("https://pubmed.ncbi.nlm.nih.gov/24136960/", "D4500 + D2600") +
-          " · " +
-          link(
-            "https://commons.wikimedia.org/wiki/File:Dmanisi_hominin_skull_D4500_and_mandible_D2600._National_Museum_of_Georgia.jpg",
-            "Kober · CC0",
-          ),
+        link(catalogue, T("Museum record", "კატალოგი")) + " · " + credit,
       ],
       [
         T("Through time", "დროში მოგზაურობა"),
         T(
-          "Dmanisi sits among the Paleolithic sites. Each color marks a period. Gray means no period was assigned.",
-          "დმანისი პალეოლითის ძეგლებს შორისაა. ფერი პერიოდს აღნიშნავს. ნაცრისფერ ჩანაწერებს პერიოდი არ აქვს მინიჭებული.",
+          "Look for Vani in the violet cluster of ancient sites. Each color marks a period. Gray means no period was assigned.",
+          "ვანი ანტიკური ხანის ძეგლებს შორის იისფრად ჩანს. ფერი პერიოდს აღნიშნავს. ნაცრისფერ ჩანაწერებს პერიოდი არ აქვს მინიჭებული.",
         ),
         "",
       ],
     ];
     const [heading, body, source] = chapters[n];
     const label = T(
-      ["Georgia", "Dmanisi", "Skull 5", "Universe"],
-      ["საქართველო", "დმანისი", "ქალა №5", "სამყარო"],
+      ["Georgia", "Vani", "Goldwork", "Universe"],
+      ["საქართველო", "ვანი", "ოქრომჭედლობა", "სამყარო"],
+    );
+    lens.ariaLabel = T(
+      "Magnifier. Use arrow keys to inspect the gold. Press Enter to center.",
+      "ლუპა. გადაადგილებისთვის გამოიყენეთ ისრები. ცენტრში დასაბრუნებლად დააჭირეთ Enter-ს.",
     );
     const title = T(
       "Georgian Archaeological Universe",
@@ -167,8 +167,8 @@ function startJourney({
             '<svg style="transform:rotate(90deg)" ',
           )) +
       T(
-        ["Scroll to descend", "Reveal the find", "Pull back", "Explore in 3D"],
-        ["ჩამოჰყევით", "იხილეთ აღმოჩენა", "დაშორება", "3D სამყაროში გადასვლა"],
+        ["Scroll to Vani", "Look closer", "Pull back", "Explore in 3D"],
+        ["ჩამოჰყევით", "დააკვირდით", "დაშორება", "3D სამყაროში გადასვლა"],
       )[n];
     label.forEach((name, i) => {
       let b = el(".route").children[i];
@@ -291,10 +291,55 @@ function startJourney({
   function onPin(e) {
     return Math.hypot(e.clientX - pinX, e.clientY - pinY) < 34;
   }
-  canvas.onpointermove = (e) =>
-    (canvas.style.cursor = onPin(e) ? "pointer" : "");
+  // Lens coordinates are fractions of the displayed photograph, independent of DPR.
+  let lensX = 0.48,
+    lensY = 0.39,
+    box = null;
+  function moveLens(x, y) {
+    lensX = Math.min(0.91, Math.max(0.09, x));
+    lensY = Math.min(0.91, Math.max(0.09, y));
+    schedule();
+  }
+  function inspect(e) {
+    if (!box || chapter !== 2) return false;
+    const x = (e.clientX - box.left) / box.width,
+      y = (e.clientY - box.top) / box.height;
+    if (e.currentTarget !== lens && (x < 0 || x > 1 || y < 0 || y > 1))
+      return false;
+    moveLens(x, y);
+    return true;
+  }
+  lens.onkeydown = (e) => {
+    const step = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+    }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    e.stopPropagation();
+    moveLens(lensX + 0.055 * step[0], lensY + 0.055 * step[1]);
+  };
+  lens.onclick = (e) => {
+    if (!e.detail) moveLens(0.48, 0.39);
+  };
+  lens.onpointerdown = (e) => {
+    lens.setPointerCapture(e.pointerId);
+    inspect(e);
+  };
+  lens.onpointermove = inspect;
+  canvas.onpointermove = (e) => {
+    canvas.style.cursor =
+      e.pointerType === "mouse" && inspect(e)
+        ? "crosshair"
+        : onPin(e)
+          ? "pointer"
+          : "";
+  };
   canvas.onclick = (e) => {
-    if (onPin(e)) go(chapter + 1);
+    if (chapter === 2) inspect(e);
+    else if (onPin(e)) go(chapter + 1);
   };
   const mix = (a, b, t) => a + (b - a) * t;
   function ease(t, a = 0, b = 1) {
@@ -359,20 +404,6 @@ function startJourney({
       ctx.globalAlpha = land * 0.92;
       ctx.drawImage(sky.relief, x, y, 2560 * scale, 2048 * scale);
     }
-    const dig = ease(p, 0.39, 0.94) * (1 - ease(p, 1, 1.77));
-    if (dig && site.naturalWidth) {
-      const size =
-        Math.max(w * (mobile ? 1 : 0.8), h * (mobile ? 1.03 : 1.6)) *
-        (0.94 + 0.16 * find + 0.06 * flight);
-      ctx.globalAlpha = dig;
-      ctx.drawImage(
-        site,
-        cx - size * 0.5,
-        cy - size * 0.33,
-        size,
-        (size * site.naturalHeight) / site.naturalWidth,
-      );
-    }
     if (p < 1.78) {
       ctx.globalAlpha = 1;
       ctx.save();
@@ -403,35 +434,59 @@ function startJourney({
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, w, h);
 
-    if (!mobile && dig) {
-      const vignette = ctx.createLinearGradient(0, 0, 0, h);
-      vignette.addColorStop(0, "#060f18ee");
-      vignette.addColorStop(0.21, "#060f1800");
-      vignette.addColorStop(0.72, "#060f1800");
-      vignette.addColorStop(1, "#060f18fa");
-      ctx.globalAlpha = dig;
-      ctx.fillStyle = vignette;
-      ctx.fillRect(0, 0, w, h);
-      ctx.globalAlpha = 1;
-    }
-    const portrait = ease(p, 1.18, 1.93) * (1 - ease(p, 2.03, 2.82));
-    if (portrait && skull.naturalWidth) {
+    const reveal = ease(p, 0.4, 0.98) * (1 - ease(p, 2.06, 2.83));
+    if (reveal && gold.naturalWidth) {
+      // The gold occupies the middle two thirds of the original museum view.
       const size =
-        (radius *
-          (mobile ? 1.57 : 1.71) *
-          (0.87 + 0.13 * find - 0.56 * space)) /
-        550;
+        radius * (1.59 + 0.14 * find) * (0.7 + 0.3 * flight - 0.47 * space);
+      const left = cx - size / 2,
+        top = cy - size / 2;
+      box = { left, top, width: size, height: size };
       ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(size, size);
-      ctx.translate(-617, -392);
-      ctx.clip(outline, "evenodd");
-      ctx.globalAlpha = portrait;
-      ctx.drawImage(skull, 0, 0);
+      ctx.globalAlpha = reveal;
+      ctx.translate(left, top);
+      ctx.scale(size / 700, size / 700);
+      ctx.translate(-145, -3);
+      ctx.clip(outline);
+      ctx.drawImage(gold, 0, 0, 940, 705);
+      ctx.restore();
+    } else box = null;
+    const magnification = ease(p, 1.14, 1.94) * (1 - ease(p, 2.02, 2.5));
+    const lensVisible = Boolean(box && n === 2 && magnification);
+    if (!lensVisible && document.activeElement === lens) {
+      view.focus({ preventScroll: true });
+    }
+    lens.hidden = !lensVisible;
+    if (!lens.hidden) {
+      const size = box.width;
+      const r = size * 0.178;
+      const lx = box.left + size * lensX,
+        ly = box.top + size * lensY;
+      Object.assign(lens.style, {
+        left: lx + "px",
+        top: ly + "px",
+        width: 2 * r + "px",
+        height: 2 * r + "px",
+        opacity: magnification,
+      });
+      ctx.save();
+      ctx.globalAlpha = magnification;
+      ctx.beginPath();
+      ctx.arc(lx, ly, r, 0, Math.PI * 2);
+      ctx.clip();
+      const zoom = 1 + 1.6 * magnification;
+      const k = (size / 700) * zoom;
+      ctx.drawImage(
+        gold,
+        lx - (145 + 700 * lensX) * k,
+        ly - (3 + 700 * lensY) * k,
+        940 * k,
+        705 * k,
+      );
       ctx.restore();
     }
     const amount = 1 - ease(p, 0.16, 0.76) + ease(p, 1.17, 1.97);
-    // Each point leaves its map location, gathers around the specimen, and
+    // Each point leaves its map location, gathers around the ornament, and
     // returns to its own projected position in the interactive universe.
     const arrival = ease(p, 2.08, 3);
     const pull = ease(p, 0.4, 1.7);
@@ -478,7 +533,7 @@ function startJourney({
     const mark = 1 - ease(p, 0.38, 0.77) + ease(p, 2.68, 3);
     if (mark) {
       ctx.globalAlpha = mark;
-      ctx.fillStyle = p > 2 ? colors.paleo : "#ffda91";
+      ctx.fillStyle = p > 2 ? colors.classical : "#ffda91";
       ctx.strokeStyle = "#ffda91";
       ctx.lineWidth = 1.3;
       ctx.beginPath();
@@ -500,7 +555,7 @@ function startJourney({
         for (const [name, color, dx, dy] of [
           [T("Bronze Age", "ბრინჯაოს ხანა"), colors.bronze, 0.66, 0.01],
           [T("Medieval", "შუა საუკუნეები"), colors.medieval, -0.67, 0.02],
-          [T("Antiquity", "ანტიკურობა"), colors.classical, 0, 0.54],
+          [T("Paleolithic", "პალეოლითი"), colors.paleo, 0, -0.54],
         ]) {
           ctx.fillStyle = color;
           ctx.strokeText(name, cx + radius * dx, cy + radius * dy);
@@ -513,9 +568,9 @@ function startJourney({
     }
     ctx.globalAlpha = 1;
   }
-  // Specimen outline traced against the museum photograph in its original pixels.
+  // Trace the edges of the ornament in the 940 × 705 composition.
   const outline = new Path2D(
-    "M416 340 Q426 338 433 313 L439 293 Q438 271 444 243 Q439 209 467 193 Q471 178 502 166 L524 155 Q541 124 584 122 Q618 114 664 132 L700 153 Q732 157 748 170 Q777 180 785 211 L786 239 Q791 245 789 261 L799 297 Q812 287 815 314 L820 340 Q802 368 775 377 L768 399 Q766 433 757 488 L749 554 Q738 597 727 615 Q699 664 621 663 Q558 668 526 625 Q505 592 500 544 L488 497 Q477 452 461 416 Q447 412 442 399 L437 381 Q422 379 416 340 Z M496 406 Q512 416 520 417 L514 453 Z",
+    "M181 97 L188 70 206 57 231 48 256 26 265 50 284 54 299 71 Q324 58 338 85 Q350 70 372 80 Q403 66 416 106 L436 145 456 68 Q477 42 492 76 L489 146 504 147 519 70 Q536 54 543 83 L544 149 568 119 Q570 69 608 72 L627 84 Q647 60 666 84 L707 45 716 25 743 49 Q784 47 804 95 L785 109 788 134 815 145 785 563 766 622 730 635 240 637 223 622 205 411 177 151 202 118 Z",
   );
   function resize() {
     w = view.clientWidth;
@@ -529,7 +584,7 @@ function startJourney({
   const observer = new ResizeObserver(resize);
   observer.observe(view);
   view.onscroll = schedule;
-  for (const image of [sky.relief, site, skull]) {
+  for (const image of [sky.relief, gold]) {
     image.addEventListener("load", schedule);
     image.addEventListener("error", imageNotice);
   }
