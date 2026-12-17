@@ -156,6 +156,10 @@ function init() {
       render();
     };
   $("#lang").textContent = T("ქა", "EN");
+  $("#replay").title = $("#replay").ariaLabel = T(
+    "Replay journey",
+    "მოგზაურობის გამეორება",
+  );
   $("#lang").title = T("ქართული", "English");
   document.documentElement.lang = T("en", "ka");
   $("h1").textContent = T(
@@ -600,7 +604,7 @@ function render() {
   });
   if (region) hash.set("region", region);
   if (kind) hash.set("kind", kind);
-  history.replaceState(null, "", "#" + hash);
+  if (!$("#journey")) history.replaceState(null, "", "#" + hash);
 }
 function modal(html) {
   stop();
@@ -689,7 +693,7 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".toolbar")) hideMenus();
 });
 document.onkeydown = (e) => {
-  if (dialog.open) return;
+  if (dialog.open || $("#journey")) return;
   if (e.key === "/" && document.activeElement !== query) {
     e.preventDefault();
     query.focus();
@@ -744,6 +748,38 @@ async function start() {
       .join(" ")
       .toLowerCase();
   selected = all.find((r) => r.id === (params.get("site") ?? "vardzia"));
+  const opening = () => {
+    if ($("#play")) stop();
+    hideMenus();
+    startJourney({
+      rows: all,
+      sky,
+      colors,
+      T,
+      link,
+      credits,
+      photoURL,
+      icon,
+      language: () => {
+        ka = !ka;
+        init();
+      },
+      exit: (explore) => {
+        if (explore) {
+          mode = "universe";
+          region = kind = query.value = "";
+          epoch = "all";
+          nearby = [];
+          selected = profiles.find((r) => r.id === "dmanisi");
+          sky.reset();
+          init();
+        } else render();
+        (mode === "index" ? query : $("#sky")).focus({ preventScroll: true });
+      },
+    });
+  };
+  $("#replay").onclick = opening;
+  if (![...params.keys()].some((key) => key !== "lang")) opening();
   init();
 }
 start().catch((e) => {
